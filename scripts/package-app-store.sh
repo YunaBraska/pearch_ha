@@ -56,6 +56,7 @@ tool_bin=$(swift build -c release --product pearchha-package-app --scratch-path 
   --oauth-env "${oauth_environment}" \
   --replace
 
+plutil -insert ITSAppUsesNonExemptEncryption -bool NO "${app_dir}/Contents/Info.plist"
 cp "${MACOS_APP_STORE_PROFILE_PATH}" "${app_dir}/Contents/embedded.provisionprofile"
 entitlements="${stage_dir}/PearchHA-AppStore.entitlements"
 cp "${workspace_dir}/Xcode/PearchHA/PearchHA-AppStore.entitlements" "${entitlements}"
