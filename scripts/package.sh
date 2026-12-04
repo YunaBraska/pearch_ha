@@ -84,7 +84,7 @@ if [ -n "${update_public_key}" ]; then
   test -n "${generate_appcast}"
   test -n "${sign_update}"
   cp "dist/PearchHA-${version}.dmg" "${update_stage}/"
-  "${generate_appcast}" --ed-key-file "${update_key}" --download-url-prefix "https://github.com/YunaBraska/pearch_ha/releases/download/${version}/" --maximum-versions 1 --disable-signing-warning -o dist/appcast.xml "${update_stage}"
+  "${generate_appcast}" --ed-key-file "${update_key}" --download-url-prefix "${MACOS_UPDATE_DOWNLOAD_URL_PREFIX:-https://github.com/YunaBraska/pearch_ha/releases/download/${version}/}" --maximum-versions 1 --disable-signing-warning -o dist/appcast.xml "${update_stage}"
   "${sign_update}" --ed-key-file "${update_key}" dist/appcast.xml --disable-signing-warning
   "${sign_update}" --ed-key-file "${update_key}" --verify dist/appcast.xml
 fi
