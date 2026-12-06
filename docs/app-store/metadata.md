@@ -2,6 +2,10 @@
 
 This file is the review source for the PearchHA App Store Connect record. The public listing and privacy page must match it.
 
+To prepare a fresh Store build from `main` without a public release, run the
+Snapshot workflow with `app_store_candidate=true`. The shared workflow checks
+and uploads the signed package. It does not submit it for App Review.
+
 | Field | Value |
 | --- | --- |
 | Bundle ID | `berlin.yuna.pearchha` |
