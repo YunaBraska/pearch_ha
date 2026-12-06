@@ -5,6 +5,11 @@ on:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      app_store_candidate:
+        description: Upload a signed macOS build to App Store Connect without publishing a release
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -18,3 +23,12 @@ jobs:
     uses: YunaBraska/YunaBraska/.github/workflows/wc_swift_snapshot.yml@c50354ba274461b06a13b961d219629d3bb57ae2
     with:
       ref: ${{ github.sha }}
+
+  testflight:
+    if: github.event_name == 'workflow_dispatch' && inputs.app_store_candidate
+    needs: snapshot
+    uses: YunaBraska/YunaBraska/.github/workflows/wc_apple_testflight.yml@a60d8929f08d36f4909b19823bb8f81ef0e83b66
+    with:
+      app_name: PearchHA
+      bundle_id: berlin.yuna.pearchha
+    secrets: inherit
