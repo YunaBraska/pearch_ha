@@ -1,14 +1,14 @@
 ---
 layout: default
-title: Home Assistant in the menu bar
-description: See home state, history and useful controls without opening another dashboard.
+title: Home Assistant controls for your Mac
+description: Check sensors by room, see recent readings and control Home Assistant devices from the Mac menu bar.
 ---
 
 <section class="hero">
   <div class="hero-copy">
-    <p class="eyebrow">Home Assistant for macOS</p>
-    <h1>Your home, close at hand.</h1>
-    <p class="lead">PearchHA puts the rooms, values, history and controls you care about into a native menu-bar app, without turning a quick check into a dashboard session.</p>
+    <p class="eyebrow">Home Assistant for Mac</p>
+    <h1>Check a room or switch a light without opening your dashboard.</h1>
+    <p class="lead">Connect your own Home Assistant. Pick the rooms and readings you want to see in the Mac menu bar, then open a sensor to see how its readings have changed.</p>
     <p class="actions"><a class="button" href="install.html">Get PearchHA</a><a class="button secondary" href="documentation.html">Read the documentation</a></p>
   </div>
   <figure class="hero-art">
@@ -18,17 +18,17 @@ description: See home state, history and useful controls without opening another
 </section>
 
 <section class="section">
-  <h2>A calmer way to check the house.</h2>
-  <p class="section-intro">PearchHA talks to your own Home Assistant instance, remembers its session in Keychain and keeps the most useful state where your attention already is.</p>
+  <h2>Your rooms, readings and controls</h2>
+  <p class="section-intro">Choose what appears in the panel. Keep a frequently used control close and leave the rest in your dashboard.</p>
   <div class="feature-grid">
     <article class="feature"><h3>Make rooms readable</h3><p>Group entities by room and choose the values, gauges, labels and units that make a quick glance useful.</p></article>
     <article class="feature"><h3>See the change, not just the number</h3><p>Open focused history previews and move from the last reading to a longer time range when something needs attention.</p></article>
-    <article class="feature"><h3>Act from the right place</h3><p>Use capability-aware controls and service actions without rebuilding a separate dashboard for every small task.</p></article>
+    <article class="feature"><h3>Control a device</h3><p>Switch a light on or off from its room. The available controls depend on the device.</p></article>
   </div>
 </section>
 
 <section class="section">
-  <h2>Made for the moments between tasks.</h2>
+  <h2>See how a sensor reading changes.</h2>
   <p class="section-intro">The panel shows a structured overview. Settings keep the detail available without making daily use feel like configuration work.</p>
   <div class="screenshot-grid">
     <figure><img src="https://raw.githubusercontent.com/YunaBraska/pearch_ha/main/docs/images/history.png" alt="PearchHA history view with a Home Assistant sensor chart"><figcaption>Inspect a useful history window without leaving the menu bar.</figcaption></figure>

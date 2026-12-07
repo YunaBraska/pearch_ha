@@ -6,7 +6,7 @@ description: Install PearchHA from Homebrew or a signed direct macOS download.
 
 <header class="page-heading">
   <p class="eyebrow">Get PearchHA</p>
-  <h1>Bring Home Assistant to the menu bar.</h1>
+  <h1>Install PearchHA on your Mac.</h1>
   <p>PearchHA supports macOS 13 and later. You also need a reachable Home Assistant instance that you are allowed to access.</p>
 </header>
 
