@@ -40,8 +40,8 @@ description: Check sensors by room, see recent readings and control Home Assista
   <h2>Get PearchHA your way.</h2>
   <p class="section-intro">PearchHA supports macOS 13 and later and needs a reachable Home Assistant instance. Direct builds are Developer ID signed, notarized and can offer in-app updates.</p>
   <div class="install-options">
-    <article class="install-option"><h3>Homebrew</h3><p>Install with the YunaBraska tap after the one-time trust step.</p><a href="install.html#homebrew">Install with Homebrew</a></article>
-    <article class="install-option"><h3>GitHub download</h3><p>Choose the latest application archive when you prefer a direct installation.</p><a href="https://github.com/YunaBraska/pearch_ha/releases/latest">Download PearchHA</a></article>
-    <article class="install-option"><h3>Mac App Store</h3><p>Coming soon. The App Store channel will manage updates through macOS.</p></article>
+    <article class="install-option"><h3>{% include distribution-icon.html channel="homebrew" %} Homebrew</h3><p>Install the macOS cask from the YunaBraska tap.</p><a href="install.html#homebrew">Install with Homebrew</a></article>
+    <article class="install-option"><h3>{% include distribution-icon.html channel="github" %} GitHub download</h3><p>Choose the latest application archive when you prefer a direct installation.</p><a href="https://github.com/YunaBraska/pearch_ha/releases/latest">Download PearchHA</a></article>
   </div>
+  <p><a href="install.html#planned-distribution">Planned distribution</a></p>
 </section>
