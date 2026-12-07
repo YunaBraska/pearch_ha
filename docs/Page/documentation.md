@@ -6,7 +6,7 @@ description: Help for connecting PearchHA and understanding your home from the m
 
 <header class="page-heading">
   <p class="eyebrow">Documentation</p>
-  <h1>Connect a home you can understand.</h1>
+  <h1>Connect Home Assistant and choose your rooms.</h1>
   <p>Connect once, choose the information that matters, then use the menu bar for rooms, controls and history.</p>
 </header>
 

@@ -10,12 +10,16 @@
     <link rel="redirect_uri" href="{{ site.oauth_redirect_uri | escape }}">
     {% endif %}
     <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+    {% if site.data.product_catalog %}<link rel="stylesheet" href="{{ '/assets/portfolio.css' | relative_url }}">{% endif %}
   </head>
   <body class="theme-{{ site.color_scheme | default: 'light' }}" style="--accent: {{ site.accent }}; --accent-soft: {{ site.accent_soft }};">
     <a class="skip-link" href="#content">Skip to content</a>
     <header class="site-header">
       <div class="container header-content">
-        <a class="brand" href="{{ '/' | relative_url }}">{{ site.product }}</a>
+        <div class="product-row">
+          <a class="brand" href="{{ '/' | relative_url }}">{{ site.product }}</a>
+          {% if site.data.product_catalog %}{% include product-labels.html %}{% endif %}
+        </div>
         <nav aria-label="Primary navigation">
           <a href="{{ '/' | relative_url }}">Overview</a>
           <a href="{{ '/documentation.html' | relative_url }}">Documentation</a>
