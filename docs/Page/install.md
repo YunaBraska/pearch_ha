@@ -26,7 +26,7 @@ description: Install PearchHA from Homebrew or a signed direct macOS download.
 <section id="opendmg" class="install-step">
   <h2>{% include distribution-icon.html channel="opendmg" %} OpenDMG for macOS</h2>
   <p>Use OpenDMG on macOS 14 or later to install PearchHA from its official GitHub release.</p>
-  <p><a class="button" href="https://opendmg.app/apps/pearch-ha/">View PearchHA on OpenDMG</a></p>
+  <p><a class="button" href="{{ site.opendmg_url }}">View PearchHA on OpenDMG</a></p>
 </section>
 
 {% include distribution-plans.html %}
