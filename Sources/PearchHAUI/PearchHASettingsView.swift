@@ -1364,6 +1364,10 @@ public struct PearchHASettingsView: View {
                         Text("YunaBraska")
                             .foregroundStyle(.secondary)
                     }
+                    settingsControlRow("Installation") {
+                        Link("Installation options", destination: Self.installationURL)
+                            .accessibilityLabel("Installation options, opens in browser")
+                    }
                     settingsControlRow("Repository") {
                         Link("github.com/YunaBraska/pearch_ha", destination: Self.repositoryURL)
                             .accessibilityLabel("Repository on GitHub, opens in browser")
@@ -1515,6 +1519,7 @@ public struct PearchHASettingsView: View {
         }
     }
 
+    private static let installationURL = URL(string: "https://yunabraska.github.io/pearch_ha/install.html")!
     private static let repositoryURL = URL(string: "https://github.com/YunaBraska/pearch_ha")!
     private static let privacyPolicyURL = URL(string: "https://yunabraska.github.io/pearch_ha/privacy.html")!
     private static let licenseURL = URL(string: "https://github.com/YunaBraska/pearch_ha/blob/main/LICENSE")!
