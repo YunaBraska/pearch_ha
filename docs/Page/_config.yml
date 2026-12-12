@@ -1,5 +1,6 @@
 title: PearchHA
 product: PearchHA
+opendmg_url: https://opendmg.app/apps/pearch-ha/
 description: Check sensors by room, see recent readings and control Home Assistant devices from the Mac menu bar.
 repository: https://github.com/YunaBraska/pearch_ha
 support: https://github.com/YunaBraska/pearch_ha/issues

@@ -8,6 +8,7 @@ description: Help for connecting PearchHA and understanding your home from the m
   <p class="eyebrow">Documentation</p>
   <h1>Connect Home Assistant and choose your rooms.</h1>
   <p>Connect once, choose the information that matters, then use the menu bar for rooms, controls and history.</p>
+  <p>Get PearchHA for <a href="{{ site.opendmg_url }}">macOS on OpenDMG</a>.</p>
 </header>
 
 <section class="section">
