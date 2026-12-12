@@ -2,9 +2,9 @@
 
 This file is the review source for the PearchHA App Store Connect record. The public listing and privacy page must match it.
 
-To prepare a fresh Store build from `main` without a public release, run the
-Snapshot workflow with `app_store_candidate=true`. The shared workflow checks
-and uploads the signed package. It does not submit it for App Review.
+App merges and manual Snapshot runs on `main` send a signed build to TestFlight
+after verification. They do not publish a release or submit it for review.
+Use the Pull Request workflow to test without uploading. Pages-only changes skip Snapshot.
 
 | Field | Value |
 | --- | --- |
