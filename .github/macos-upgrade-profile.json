@@ -1,0 +1,9 @@
+{
+  "file": "Application Support/PearchHA/config.json",
+  "values": {
+    "schemaVersion": 1,
+    "themeMode": "dark",
+    "textSize": 150,
+    "menuBarAppearance": "textOnly"
+  }
+}
