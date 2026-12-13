@@ -2,14 +2,14 @@ name: 🧪 CI · Native UI
 
 on:
   pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
-  push:
-    branches: [main]
-    paths-ignore:
+    paths-ignore: &documentation
       - README.md
       - docs/**
       - doc/**
       - .github/workflows/product-pages.yml
+  push:
+    branches: [main]
+    paths-ignore: *documentation
   workflow_dispatch:
     inputs:
       release_tag:
