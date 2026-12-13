@@ -4,11 +4,14 @@ on:
   push:
     branches:
       - main
-    paths-ignore:
-      - README.md
-      - docs/**
-      - doc/**
-      - .github/workflows/product-pages.yml
+    # The app package also reads the OAuth settings from the site configuration.
+    paths:
+      - '**'
+      - '!README.md'
+      - '!docs/Page/**'
+      - '!docs/app-store/**'
+      - '!.github/workflows/product-pages.yml'
+      - docs/Page/_config.yml
   workflow_dispatch:
 
 permissions:
@@ -20,13 +23,13 @@ concurrency:
 
 jobs:
   snapshot:
-    uses: YunaBraska/YunaBraska/.github/workflows/wc_swift_snapshot.yml@b56b8eaf19eb997e99c4efef75580f3b18bd1f0a
+    uses: YunaBraska/YunaBraska/.github/workflows/wc_swift_snapshot.yml@398f8098808ee024f7b727d052ce1e60d09a6677
     with:
       ref: ${{ github.sha }}
 
   testflight:
     needs: snapshot
-    uses: YunaBraska/YunaBraska/.github/workflows/wc_apple_testflight.yml@b56b8eaf19eb997e99c4efef75580f3b18bd1f0a
+    uses: YunaBraska/YunaBraska/.github/workflows/wc_apple_testflight.yml@398f8098808ee024f7b727d052ce1e60d09a6677
     with:
       app_name: PearchHA
       bundle_id: berlin.yuna.pearchha
