@@ -1303,7 +1303,9 @@ public struct PearchHASettingsView: View {
         settingsPage(title: "About", systemImage: Tab.about.systemImage) {
             aboutIdentityCard
             aboutDetailsCard
+            #if !PEARCHHA_APP_STORE
             aboutSupportCard
+            #endif
         }
     }
 
@@ -1368,15 +1370,19 @@ public struct PearchHASettingsView: View {
                         Link("Installation options", destination: Self.installationURL)
                             .accessibilityLabel("Installation options, opens in browser")
                     }
+                    settingsControlRow("Privacy policy") {
+                        Link("Read privacy policy", destination: Self.privacyPolicyURL)
+                            .accessibilityLabel("Privacy policy, opens in browser")
+                    }
                     settingsControlRow("Repository") {
-                        Link("github.com/YunaBraska/pearch_ha", destination: Self.repositoryURL)
+                        Link("GitHub", destination: Self.repositoryURL)
                             .accessibilityLabel("Repository on GitHub, opens in browser")
                             .lineLimit(1)
                             .truncationMode(.middle)
                     }
-                    settingsControlRow("Privacy policy") {
-                        Link("Read privacy policy", destination: Self.privacyPolicyURL)
-                            .accessibilityLabel("Privacy policy, opens in browser")
+                    settingsControlRow("Feedback") {
+                        Link("Report an issue", destination: Self.issuesURL)
+                            .accessibilityLabel("Report an issue on GitHub, opens in browser")
                     }
                     settingsControlRow("Updates") {
 #if PEARCHHA_APP_STORE
@@ -1400,23 +1406,11 @@ public struct PearchHASettingsView: View {
         }
     }
 
-    /// Support card with direct-distribution appreciation links or Store-safe feedback.
+    #if !PEARCHHA_APP_STORE
     private var aboutSupportCard: some View {
         settingsCard {
             settingsSection(title: "Support", systemImage: "heart") {
                 VStack(alignment: .leading, spacing: 10) {
-                    #if PEARCHHA_APP_STORE
-                    Text("Need help or want to report a problem?")
-                        .pearchHAFont(.callout)
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                    #else
-                    Text("If it earned a place on your menu bar, a star on the repo helps. If you want to fuel a coffee:")
-                        .pearchHAFont(.callout)
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                    #endif
-                    #if !PEARCHHA_APP_STORE
                     HStack(spacing: 8) {
                         aboutSupportLink("GitHub Sponsors", systemImage: "heart.fill", destination: Self.sponsorsURL)
                         aboutSupportLink("Buy Me a Coffee", systemImage: "cup.and.saucer.fill", destination: Self.buyMeACoffeeURL)
@@ -1425,19 +1419,11 @@ public struct PearchHASettingsView: View {
                         aboutSupportLink("Ko-fi", systemImage: "mug.fill", destination: Self.koFiURL)
                         aboutSupportLink("Liberapay", systemImage: "banknote", destination: Self.liberapayURL)
                     }
-                    #endif
-                    Link(destination: Self.issuesURL) {
-                        Label("Issues / feedback", systemImage: "exclamationmark.bubble")
-                            .labelStyle(.titleAndIcon)
-                    }
-                    .buttonStyle(PearchHAIconButtonStyle())
-                    .accessibilityLabel("Issues and feedback on GitHub, opens in browser")
                 }
             }
         }
     }
 
-    #if !PEARCHHA_APP_STORE
     /// A single design-system styled support link with an SF Symbol and an
     /// accessible name describing where it leads.
     private func aboutSupportLink(_ title: String, systemImage: String, destination: URL) -> some View {
@@ -1523,7 +1509,7 @@ public struct PearchHASettingsView: View {
     private static let repositoryURL = URL(string: "https://github.com/YunaBraska/pearch_ha")!
     private static let privacyPolicyURL = URL(string: "https://yunabraska.github.io/pearch_ha/privacy.html")!
     private static let licenseURL = URL(string: "https://github.com/YunaBraska/pearch_ha/blob/main/LICENSE")!
-    private static let issuesURL = URL(string: "https://github.com/YunaBraska/pearch_ha/issues")!
+    private static let issuesURL = URL(string: "https://github.com/YunaBraska/pearch_ha/issues/new")!
     #if !PEARCHHA_APP_STORE
     private static let sponsorsURL = URL(string: "https://github.com/sponsors/YunaBraska")!
     private static let buyMeACoffeeURL = URL(string: "https://buymeacoffee.com/YunaBraska")!
