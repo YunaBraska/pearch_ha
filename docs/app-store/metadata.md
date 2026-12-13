@@ -13,13 +13,14 @@ Use the Pull Request workflow to test without uploading. Pages-only changes skip
 | Primary category | Lifestyle |
 | Secondary category | Utilities |
 | Support URL | `https://github.com/YunaBraska/pearch_ha/issues` |
+| Marketing URL | `https://yunabraska.github.io/pearch_ha/` |
 | Privacy URL | `https://yunabraska.github.io/pearch_ha/privacy.html` |
 
 ## English (U.S.)
 
 **Name:** PearchHA
 
-**Subtitle:** Home Assistant in your menu bar
+**Subtitle:** Home Assistant menu bar
 
 **Promotional text:** Keep rooms, controls and history one click away on your Mac.
 
