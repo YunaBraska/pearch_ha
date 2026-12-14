@@ -168,6 +168,7 @@
 "History Detail Refresh" = "Cập nhật chi tiết lịch sử";
 "History sync" = "Đồng bộ lịch sử";
 "History unavailable" = "Không có lịch sử";
+"Home Assistant addresses:\n%@\n%@\n\nReopen PearchHA to use the imported settings. Passwords and tokens are not copied. An existing saved sign-in may be used for these addresses on reopen." = "Địa chỉ Home Assistant:\n%@\n%@\n\nMở lại PearchHA để dùng cài đặt đã nhập. Mật khẩu và mã truy cập không được sao chép. Khi mở lại, ứng dụng có thể dùng thông tin đăng nhập đã lưu cho các địa chỉ này.";
 "Icons" = "Biểu tượng";
 "Identity" = "Danh tính";
 "Illuminance (lx)" = "Độ sáng (lx)";
@@ -218,6 +219,7 @@
 "No matching values" = "Không có giá trị khớp";
 "No matching values." = "Không có giá trị khớp.";
 "No recent issues" = "Không có vấn đề gần đây";
+"No saved Home Assistant address" = "Chưa lưu địa chỉ Home Assistant";
 "No total" = "Không có tổng";
 "No values yet" = "Chưa có giá trị";
 "None" = "Không có";
@@ -238,6 +240,7 @@
 "PearchHA Settings" = "Thiết lập PearchHA";
 "PearchHA connects to the Home Assistant addresses you configure. It reads your Home Assistant address and the access token (or browser sign-in) you provide, plus the entity states needed to show your values. Optional This Mac sensors read aggregate CPU, memory, battery and thermal state. These local readings stay in memory on this Mac and are not sent to Home Assistant or the developer." = "PearchHA kết nối với các địa chỉ Home Assistant bạn đã cấu hình. Ứng dụng đọc địa chỉ Home Assistant, mã truy cập hoặc thông tin đăng nhập qua trình duyệt và trạng thái thực thể cần hiển thị. Các cảm biến tùy chọn trên máy Mac đọc số liệu tổng hợp về CPU, bộ nhớ, pin và tình trạng nhiệt. Các số liệu này chỉ ở trong bộ nhớ máy Mac, không gửi tới Home Assistant hay nhà phát triển.";
 "PearchHA includes no analytics or advertising. Home Assistant credentials and entity data are not sent to the developer. Direct-download builds contact GitHub and the update feed to check for app updates, which exposes ordinary connection information such as your IP address and app version. App Store builds use Apple’s update system. Links open in your browser only when you choose them." = "PearchHA không có phân tích sử dụng hoặc quảng cáo. Thông tin đăng nhập Home Assistant và dữ liệu thực thể không được gửi tới nhà phát triển. Bản tải trực tiếp kiểm tra bản cập nhật qua GitHub và nguồn cấp cập nhật, làm lộ thông tin kết nối thông thường như địa chỉ IP và phiên bản ứng dụng. Bản App Store dùng hệ thống cập nhật của Apple. Liên kết chỉ mở trong trình duyệt khi bạn chọn.";
+"PearchHA is starting" = "PearchHA đang khởi động";
 "PearchHA, version %@" = "PearchHA, phiên bản %@";
 "Percent" = "Phần trăm";
 "Pick the rooms and sensors you want to keep an eye on." = "Chọn phòng và cảm biến mà anh muốn theo dõi.";
@@ -297,6 +300,8 @@
 "Select all" = "Chọn tất cả";
 "Select an entity" = "Chọn một thực thể";
 "Selection settings error: %@" = "Lỗi thiết lập chọn: %@";
+"Self-signed certificates: allowed" = "Chứng chỉ tự ký: cho phép";
+"Self-signed certificates: strict validation" = "Chứng chỉ tự ký: kiểm tra nghiêm ngặt";
 "Send message" = "Gửi tin nhắn";
 "Send message to %@" = "Gửi thông điệp tới %@";
 "Server: %@" = "Máy phục vụ: %@";

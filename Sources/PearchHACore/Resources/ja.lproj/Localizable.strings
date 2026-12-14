@@ -168,6 +168,7 @@
 "History Detail Refresh" = "履歴の詳細を更新";
 "History sync" = "履歴同期";
 "History unavailable" = "履歴が見つかりません";
+"Home Assistant addresses:\n%@\n%@\n\nReopen PearchHA to use the imported settings. Passwords and tokens are not copied. An existing saved sign-in may be used for these addresses on reopen." = "Home Assistant のアドレス:\n%@\n%@\n\n読み込んだ設定を使うには PearchHA を開き直してください。パスワードとトークンはコピーされません。再起動時に、これらのアドレスで保存済みのサインイン情報が使用される場合があります。";
 "Icons" = "アイコン";
 "Identity" = "アイデンティティ";
 "Illuminance (lx)" = "照度 (lx)";
@@ -218,6 +219,7 @@
 "No matching values" = "値が一致しません";
 "No matching values." = "一致する値がありません。";
 "No recent issues" = "最近の問題はありません";
+"No saved Home Assistant address" = "保存済みの Home Assistant アドレスはありません";
 "No total" = "合計";
 "No values yet" = "値はまだありません";
 "None" = "なし";
@@ -238,6 +240,7 @@
 "PearchHA Settings" = "PearchHA の設定";
 "PearchHA connects to the Home Assistant addresses you configure. It reads your Home Assistant address and the access token (or browser sign-in) you provide, plus the entity states needed to show your values. Optional This Mac sensors read aggregate CPU, memory, battery and thermal state. These local readings stay in memory on this Mac and are not sent to Home Assistant or the developer." = "PearchHA は設定した Home Assistant のアドレスに接続します。Home Assistant のアドレス、指定したアクセストークンまたはブラウザでのサインイン情報、表示に必要なエンティティの状態を読み取ります。オプションのローカルセンサーは CPU、メモリ、バッテリー、熱状態の集計値を読み取ります。これらの値はこの Mac のメモリ内にのみ保持され、Home Assistant や開発者には送信されません。";
 "PearchHA includes no analytics or advertising. Home Assistant credentials and entity data are not sent to the developer. Direct-download builds contact GitHub and the update feed to check for app updates, which exposes ordinary connection information such as your IP address and app version. App Store builds use Apple’s update system. Links open in your browser only when you choose them." = "PearchHA に利用状況の分析機能や広告はありません。Home Assistant の認証情報やエンティティのデータは開発者に送信されません。直接ダウンロード版は GitHub と更新フィードに接続し、アップデートを確認します。その際、IP アドレスやアプリのバージョンなどの通常の接続情報が伝わります。App Store 版は Apple の更新システムを使用します。リンクは選択した場合のみブラウザで開きます。";
+"PearchHA is starting" = "PearchHA を起動中";
 "PearchHA, version %@" = "PearchHA、バージョン %@";
 "Percent" = "パーセント";
 "Pick the rooms and sensors you want to keep an eye on." = "部屋とセンサーを選んで 監視して";
@@ -297,6 +300,8 @@
 "Select all" = "すべて選択";
 "Select an entity" = "エンティティを選択";
 "Selection settings error: %@" = "選択設定エラー: %@";
+"Self-signed certificates: allowed" = "自己署名証明書：許可";
+"Self-signed certificates: strict validation" = "自己署名証明書：厳密に検証";
 "Send message" = "メッセージを送信";
 "Send message to %@" = "%@にメッセージを送る";
 "Server: %@" = "サーバ: %@";

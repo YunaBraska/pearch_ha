@@ -168,6 +168,7 @@
 "History Detail Refresh" = "Sabunta cikakkun bayanan tarihi";
 "History sync" = "Sync History";
 "History unavailable" = "Tarihi ba'a samu ba";
+"Home Assistant addresses:\n%@\n%@\n\nReopen PearchHA to use the imported settings. Passwords and tokens are not copied. An existing saved sign-in may be used for these addresses on reopen." = "Adireshoshin Home Assistant:\n%@\n%@\n\nSake buɗe PearchHA don amfani da saitunan da aka shigo da su. Ba a kwafa kalmomin sirri ko alamomin shiga. Idan ka sake buɗewa ana iya amfani da shigar da aka riga aka ajiye don waɗannan adiresoshi.";
 "Icons" = "Gumaka";
 "Identity" = "Shaidar mutum";
 "Illuminance (lx)" = "Haske (lx)";
@@ -218,6 +219,7 @@
 "No matching values" = "Babu kimar da ta dace";
 "No matching values." = "Babu ƙimomin da suka dace.";
 "No recent issues" = "Babu matsaloli kwanan nan";
+"No saved Home Assistant address" = "Babu adireshin Home Assistant da aka ajiye";
 "No total" = "Babu jimilla";
 "No values yet" = "Babu ƙimomi tukuna";
 "None" = "Babu";
@@ -238,6 +240,7 @@
 "PearchHA Settings" = "Saitunan PearchHA";
 "PearchHA connects to the Home Assistant addresses you configure. It reads your Home Assistant address and the access token (or browser sign-in) you provide, plus the entity states needed to show your values. Optional This Mac sensors read aggregate CPU, memory, battery and thermal state. These local readings stay in memory on this Mac and are not sent to Home Assistant or the developer." = "PearchHA yana haɗuwa da adiresoshin Home Assistant da ka saita. Yana karanta adireshin Home Assistant, alamar shiga ko shigar da ka yi ta burauza da matsayin abubuwan da ake buƙata don nuna ƙimomi. Idan ka zaɓa, na'urorin aunawa na Mac suna karanta jimillar yanayin CPU da ƙwaƙwalwa da baturi da zafi. Waɗannan ma'aunai suna nan a ƙwaƙwalwar Mac kawai. Ba a tura su zuwa Home Assistant ko ga mai haɓaka manhajar ba.";
 "PearchHA includes no analytics or advertising. Home Assistant credentials and entity data are not sent to the developer. Direct-download builds contact GitHub and the update feed to check for app updates, which exposes ordinary connection information such as your IP address and app version. App Store builds use Apple’s update system. Links open in your browser only when you choose them." = "Babu nazarin amfani ko talla a PearchHA. Ba a tura bayanan shiga na Home Assistant ko bayanan abubuwa ga mai haɓaka manhajar ba. Sigogin da aka sauke kai tsaye suna duba sabuntawa a GitHub da jerin sabuntawa. Hakan yana bayyana bayanan haɗi na yau da kullum kamar adireshin IP da sigar manhaja. Sigogin App Store suna amfani da tsarin sabuntawa na Apple. Hanyoyi suna buɗewa a burauza idan ka zaɓe su kawai.";
+"PearchHA is starting" = "Ana fara PearchHA";
 "PearchHA, version %@" = "PearchHA, sigar %@";
 "Percent" = "Kashi";
 "Pick the rooms and sensors you want to keep an eye on." = "Zaɓi ɗakunan da masu ganewa da kake son ka kula da su.";
@@ -297,6 +300,8 @@
 "Select all" = "Zaɓi duka";
 "Select an entity" = "Zaɓi abu";
 "Selection settings error: %@" = "Kuskure cikin daidaitawar zaɓe: %@";
+"Self-signed certificates: allowed" = "Takardun shaidar da aka sanya wa hannu da kai: an yarda";
+"Self-signed certificates: strict validation" = "Takardun shaidar da aka sanya wa hannu da kai: tsauraran bincike";
 "Send message" = "Aika saƙo";
 "Send message to %@" = "Aika saƙo zuwa %@";
 "Server: %@" = "Sabar: %@";

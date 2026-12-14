@@ -168,6 +168,7 @@
 "History Detail Refresh" = "Segarkan Rincian Sejarah";
 "History sync" = "Sinkronisasi Sejarah";
 "History unavailable" = "Sejarah tidak tersedia";
+"Home Assistant addresses:\n%@\n%@\n\nReopen PearchHA to use the imported settings. Passwords and tokens are not copied. An existing saved sign-in may be used for these addresses on reopen." = "Alamat Home Assistant:\n%@\n%@\n\nBuka kembali PearchHA untuk menggunakan pengaturan yang diimpor. Kata sandi dan token tidak disalin. Saat aplikasi dibuka kembali, sesi masuk yang tersimpan mungkin digunakan untuk alamat ini.";
 "Icons" = "Ikon";
 "Identity" = "Identitas";
 "Illuminance (lx)" = "Illuminasi (lx)";
@@ -218,6 +219,7 @@
 "No matching values" = "Tidak ada nilai yang cocok";
 "No matching values." = "Tidak ada nilai yang cocok.";
 "No recent issues" = "Tidak ada masalah baru-baru ini";
+"No saved Home Assistant address" = "Tidak ada alamat Home Assistant yang tersimpan";
 "No total" = "Tidak ada total";
 "No values yet" = "Belum ada nilai";
 "None" = "Tidak ada";
@@ -238,6 +240,7 @@
 "PearchHA Settings" = "Pengaturan PearchHA";
 "PearchHA connects to the Home Assistant addresses you configure. It reads your Home Assistant address and the access token (or browser sign-in) you provide, plus the entity states needed to show your values. Optional This Mac sensors read aggregate CPU, memory, battery and thermal state. These local readings stay in memory on this Mac and are not sent to Home Assistant or the developer." = "PearchHA terhubung ke alamat Home Assistant yang Anda atur. Aplikasi membaca alamat Home Assistant, token akses atau sesi masuk lewat peramban, serta status entitas yang perlu ditampilkan. Sensor lokal opsional membaca ringkasan CPU, memori, baterai, dan kondisi termal. Nilai ini tetap di memori Mac ini dan tidak dikirim ke Home Assistant ataupun pengembang.";
 "PearchHA includes no analytics or advertising. Home Assistant credentials and entity data are not sent to the developer. Direct-download builds contact GitHub and the update feed to check for app updates, which exposes ordinary connection information such as your IP address and app version. App Store builds use Apple’s update system. Links open in your browser only when you choose them." = "PearchHA tidak memuat analitik atau iklan. Kredensial Home Assistant dan data entitas tidak dikirim ke pengembang. Versi unduhan langsung memeriksa pembaruan lewat GitHub dan umpan pembaruan sehingga informasi koneksi biasa seperti alamat IP dan versi aplikasi terlihat. Versi App Store menggunakan sistem pembaruan Apple. Tautan dibuka di peramban hanya saat Anda memilihnya.";
+"PearchHA is starting" = "PearchHA sedang dimulai";
 "PearchHA, version %@" = "PearchHA, versi %@";
 "Percent" = "Persentase";
 "Pick the rooms and sensors you want to keep an eye on." = "Pilih ruangan dan sensor yang ingin kau jaga.";
@@ -297,6 +300,8 @@
 "Select all" = "Pilih semua";
 "Select an entity" = "Pilih entitas";
 "Selection settings error: %@" = "Galat pengaturan pemilihan: %@";
+"Self-signed certificates: allowed" = "Sertifikat bertanda tangan sendiri: diizinkan";
+"Self-signed certificates: strict validation" = "Sertifikat bertanda tangan sendiri: validasi ketat";
 "Send message" = "Kirim pesan";
 "Send message to %@" = "Kirim pesan ke %@";
 "Server: %@" = "Server: %@";

@@ -168,6 +168,7 @@
 "History Detail Refresh" = "Historique Détail de l'article";
 "History sync" = "Synchronisation de l'histoire";
 "History unavailable" = "L'historique est indisponible";
+"Home Assistant addresses:\n%@\n%@\n\nReopen PearchHA to use the imported settings. Passwords and tokens are not copied. An existing saved sign-in may be used for these addresses on reopen." = "Adresses Home Assistant:\n%@\n%@\n\nRouvrez PearchHA pour utiliser les réglages importés. Les mots de passe et les jetons ne sont pas copiés. Une connexion déjà enregistrée peut être utilisée pour ces adresses à la réouverture.";
 "Icons" = "Icônes";
 "Identity" = "Identité";
 "Illuminance (lx)" = "Éclairement (lx)";
@@ -218,6 +219,7 @@
 "No matching values" = "Aucune valeur correspondante";
 "No matching values." = "Aucune valeur correspondante.";
 "No recent issues" = "Aucune édition récente";
+"No saved Home Assistant address" = "Aucune adresse Home Assistant enregistrée";
 "No total" = "Total non compris";
 "No values yet" = "Aucune valeur pour le moment";
 "None" = "Aucun";
@@ -238,6 +240,7 @@
 "PearchHA Settings" = "Paramètres de PearchHA";
 "PearchHA connects to the Home Assistant addresses you configure. It reads your Home Assistant address and the access token (or browser sign-in) you provide, plus the entity states needed to show your values. Optional This Mac sensors read aggregate CPU, memory, battery and thermal state. These local readings stay in memory on this Mac and are not sent to Home Assistant or the developer." = "PearchHA se connecte aux adresses Home Assistant configurées. L’app lit l’adresse Home Assistant, le jeton d’accès fourni ou la connexion via le navigateur, et les états des entités nécessaires à l’affichage. Les capteurs facultatifs de ce Mac relèvent des données globales sur le CPU, la mémoire, la batterie et l’état thermique. Ces valeurs restent en mémoire sur ce Mac et ne sont envoyées ni à Home Assistant ni au développeur.";
 "PearchHA includes no analytics or advertising. Home Assistant credentials and entity data are not sent to the developer. Direct-download builds contact GitHub and the update feed to check for app updates, which exposes ordinary connection information such as your IP address and app version. App Store builds use Apple’s update system. Links open in your browser only when you choose them." = "PearchHA ne contient ni analyse d’utilisation ni publicité. Le développeur ne reçoit ni les identifiants Home Assistant ni les données des entités. Les versions téléchargées directement consultent GitHub et le flux de mises à jour, ce qui expose les données de connexion habituelles comme l’adresse IP et la version de l’app. Les versions de l’App Store utilisent le système de mise à jour d’Apple. Les liens ne s’ouvrent dans le navigateur qu’à votre demande.";
+"PearchHA is starting" = "Démarrage de PearchHA";
 "PearchHA, version %@" = "Téléchargez la version %@ de PearchHA";
 "Percent" = "Pourcentage";
 "Pick the rooms and sensors you want to keep an eye on." = "Choisissez les pièces et les capteurs que vous souhaitez surveiller.";
@@ -297,6 +300,8 @@
 "Select all" = "Sélectionner tout";
 "Select an entity" = "Sélectionner une entité";
 "Selection settings error: %@" = "Erreur de sélection des paramètres: %@";
+"Self-signed certificates: allowed" = "Certificats autosignés : autorisés";
+"Self-signed certificates: strict validation" = "Certificats autosignés : validation stricte";
 "Send message" = "Envoyer un message";
 "Send message to %@" = "Envoyer un message à %@";
 "Server: %@" = "Serveur: %@";

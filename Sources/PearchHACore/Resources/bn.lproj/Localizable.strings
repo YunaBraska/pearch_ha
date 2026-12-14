@@ -168,6 +168,7 @@
 "History Detail Refresh" = "ইতিহাস বিবরণ আপডেট করো";
 "History sync" = "ইতিহাস সুসংগত করো";
 "History unavailable" = "ইতিহাস উপলব্ধ নেই";
+"Home Assistant addresses:\n%@\n%@\n\nReopen PearchHA to use the imported settings. Passwords and tokens are not copied. An existing saved sign-in may be used for these addresses on reopen." = "Home Assistant-এর ঠিকানা:\n%@\n%@\n\nআমদানি করা সেটিংস ব্যবহার করতে PearchHA আবার খুলুন। পাসওয়ার্ড ও টোকেন কপি করা হয় না। আবার খুললে আগে সংরক্ষিত লগইন এই ঠিকানাগুলোর জন্য ব্যবহার করা হতে পারে।";
 "Icons" = "আইকন";
 "Identity" = "পরিচয়";
 "Illuminance (lx)" = "আলোকসজ্জা (lx)";
@@ -218,6 +219,7 @@
 "No matching values" = "কোন মান মিলছে না";
 "No matching values." = "কোন মান মিলছে না ।";
 "No recent issues" = "কোনো সাম্প্রতিক সমস্যা নেই";
+"No saved Home Assistant address" = "Home Assistant-এর কোনো ঠিকানা সংরক্ষিত নেই";
 "No total" = "মোট";
 "No values yet" = "এখনো কোনো মান নেই";
 "None" = "কোনোটিই নয়";
@@ -238,6 +240,7 @@
 "PearchHA Settings" = "PearchHA বৈশিষ্ট্য";
 "PearchHA connects to the Home Assistant addresses you configure. It reads your Home Assistant address and the access token (or browser sign-in) you provide, plus the entity states needed to show your values. Optional This Mac sensors read aggregate CPU, memory, battery and thermal state. These local readings stay in memory on this Mac and are not sent to Home Assistant or the developer." = "PearchHA আপনার নির্ধারিত Home Assistant ঠিকানায় সংযোগ করে। এটি Home Assistant ঠিকানা, আপনার দেওয়া অ্যাক্সেস টোকেন বা ব্রাউজারে সাইন-ইন এবং মান দেখানোর জন্য প্রয়োজনীয় সত্তার অবস্থা পড়ে। ঐচ্ছিক স্থানীয় সেন্সর CPU, মেমরি, ব্যাটারি ও তাপের সামগ্রিক অবস্থা পড়ে। এসব তথ্য এই Mac-এর মেমরিতেই থাকে, Home Assistant বা ডেভেলপারের কাছে যায় না।";
 "PearchHA includes no analytics or advertising. Home Assistant credentials and entity data are not sent to the developer. Direct-download builds contact GitHub and the update feed to check for app updates, which exposes ordinary connection information such as your IP address and app version. App Store builds use Apple’s update system. Links open in your browser only when you choose them." = "PearchHA-তে ব্যবহার বিশ্লেষণ বা বিজ্ঞাপন নেই। Home Assistant লগইন তথ্য ও সত্তার ডেটা ডেভেলপারের কাছে পাঠানো হয় না। সরাসরি ডাউনলোড করা সংস্করণ আপডেটের জন্য GitHub এবং আপডেট ফিডে সংযোগ করে। এতে IP ঠিকানা ও অ্যাপের সংস্করণের মতো সাধারণ সংযোগ তথ্য দেখা যায়। App Store সংস্করণ Apple-এর আপডেট ব্যবস্থা ব্যবহার করে। আপনি বেছে নিলেই শুধু লিংক ব্রাউজারে খোলে।";
+"PearchHA is starting" = "PearchHA চালু হচ্ছে";
 "PearchHA, version %@" = "PearchHA, সংস্করণ %@";
 "Percent" = "শতাংশ";
 "Pick the rooms and sensors you want to keep an eye on." = "যে রুমগুলো ও সেনসরগুলোর উপর নজর রাখতে চাও সেগুলো বেছে নাও।";
@@ -297,6 +300,8 @@
 "Select all" = "সব নির্বাচন করো";
 "Select an entity" = "একটি বস্তু বেছে নিন";
 "Selection settings error: %@" = "নির্বাচন সংক্রান্ত বৈশিষ্ট্যাবলী সংক্রান্ত ত্রুটি: %@";
+"Self-signed certificates: allowed" = "স্ব-স্বাক্ষরিত সার্টিফিকেট: অনুমোদিত";
+"Self-signed certificates: strict validation" = "স্ব-স্বাক্ষরিত সার্টিফিকেট: কঠোর যাচাই";
 "Send message" = "বার্তা পাঠাও";
 "Send message to %@" = "%@-কে বার্তা পাঠাও";
 "Server: %@" = "সার্ভার: %@";

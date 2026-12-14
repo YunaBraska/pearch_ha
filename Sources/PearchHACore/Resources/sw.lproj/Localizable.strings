@@ -168,6 +168,7 @@
 "History Detail Refresh" = "Historia Maelezo Refresh";
 "History sync" = "Historia ya sync";
 "History unavailable" = "Historia haipatikani";
+"Home Assistant addresses:\n%@\n%@\n\nReopen PearchHA to use the imported settings. Passwords and tokens are not copied. An existing saved sign-in may be used for these addresses on reopen." = "Anwani za Home Assistant:\n%@\n%@\n\nFungua PearchHA tena ili kutumia mipangilio iliyoletwa. Manenosiri na tokeni hazinakiliwi. Unapofungua tena, huenda taarifa za kuingia zilizohifadhiwa zikatumiwa kwa anwani hizi.";
 "Icons" = "Ikoni";
 "Identity" = "Kitambulisho";
 "Illuminance (lx)" = "Uangazaji (lx)";
@@ -218,6 +219,7 @@
 "No matching values" = "Hakuna maadili yanayofanana";
 "No matching values." = "Hakuna maadili yanayofanana.";
 "No recent issues" = "Hakuna masuala ya hivi karibuni";
+"No saved Home Assistant address" = "Hakuna anwani ya Home Assistant iliyohifadhiwa";
 "No total" = "Jumla";
 "No values yet" = "Hakuna maadili bado";
 "None" = "Hakuna";
@@ -238,6 +240,7 @@
 "PearchHA Settings" = "Mipangilio ya PearchHA";
 "PearchHA connects to the Home Assistant addresses you configure. It reads your Home Assistant address and the access token (or browser sign-in) you provide, plus the entity states needed to show your values. Optional This Mac sensors read aggregate CPU, memory, battery and thermal state. These local readings stay in memory on this Mac and are not sent to Home Assistant or the developer." = "PearchHA huunganishwa kwenye anwani za Home Assistant unazoweka. Husoma anwani ya Home Assistant, tokeni au taarifa za kuingia kwa kivinjari na hali za vipengee zinazohitajika kuonyesha thamani. Vihisi vya hiari vya Mac husoma hali ya jumla ya CPU, kumbukumbu, betri na joto. Vipimo hivi hubaki kwenye kumbukumbu ya Mac hii na havitumwi kwa Home Assistant wala msanidi.";
 "PearchHA includes no analytics or advertising. Home Assistant credentials and entity data are not sent to the developer. Direct-download builds contact GitHub and the update feed to check for app updates, which exposes ordinary connection information such as your IP address and app version. App Store builds use Apple’s update system. Links open in your browser only when you choose them." = "PearchHA haina uchanganuzi wa matumizi wala matangazo. Taarifa za kuingia kwenye Home Assistant na data ya vipengee hazitumwi kwa msanidi. Matoleo yaliyopakuliwa moja kwa moja huangalia masasisho kupitia GitHub na mlisho wa masasisho. Hii huonyesha taarifa za kawaida kama anwani ya IP na toleo la programu. Matoleo ya App Store hutumia mfumo wa masasisho wa Apple. Viungo hufunguka kwenye kivinjari unapovichagua tu.";
+"PearchHA is starting" = "PearchHA inaanza";
 "PearchHA, version %@" = "PearchHA, toleo %@";
 "Percent" = "Asilimia";
 "Pick the rooms and sensors you want to keep an eye on." = "Kuchagua vyumba na sensorer unataka kuweka jicho juu.";
@@ -297,6 +300,8 @@
 "Select all" = "Chagua yote";
 "Select an entity" = "Chagua chombo";
 "Selection settings error: %@" = "Uchaguzi mipangilio kosa: %@";
+"Self-signed certificates: allowed" = "Vyeti vilivyotiwa saini na mwenyewe: vinaruhusiwa";
+"Self-signed certificates: strict validation" = "Vyeti vilivyotiwa saini na mwenyewe: uthibitishaji mkali";
 "Send message" = "Ujumbe";
 "Send message to %@" = "Tufikishe ujumbe kwa %@";
 "Server: %@" = "Wahudumu: %@";

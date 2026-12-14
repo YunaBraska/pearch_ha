@@ -1253,11 +1253,13 @@ public final class PearchHAApplication: NSObject, NSApplicationDelegate {
             return
         }
         let profile = importedConfiguration.connectionProfile
-        let addresses = profile?.addresses.map(\.urlString).joined(separator: "\n") ?? "No saved Home Assistant address"
-        let trustPolicy = profile?.allowsSelfSignedCertificates == true ? "Self-signed certificates: allowed" : "Self-signed certificates: strict validation"
+        let addresses = profile?.addresses.map(\.urlString).joined(separator: "\n") ?? String(localized: "No saved Home Assistant address")
+        let trustPolicy = profile?.allowsSelfSignedCertificates == true
+            ? String(localized: "Self-signed certificates: allowed")
+            : String(localized: "Self-signed certificates: strict validation")
         let confirmation = NSAlert()
         confirmation.messageText = String(localized: "Replace settings and quit PearchHA?")
-        confirmation.informativeText = "Home Assistant addresses:\n\(addresses)\n\(trustPolicy)\n\nReopen PearchHA to use the imported settings. Passwords and tokens are not copied. An existing saved sign-in may be used for these addresses on reopen."
+        confirmation.informativeText = String(localized: "Home Assistant addresses:\n\(addresses)\n\(trustPolicy)\n\nReopen PearchHA to use the imported settings. Passwords and tokens are not copied. An existing saved sign-in may be used for these addresses on reopen.")
         confirmation.addButton(withTitle: String(localized: "Import and Quit"))
         confirmation.addButton(withTitle: String(localized: "Cancel"))
         guard confirmation.runModal() == .alertFirstButtonReturn else { return }
@@ -2543,8 +2545,9 @@ public final class PearchHAApplication: NSObject, NSApplicationDelegate {
             button.imagePosition = .noImage
             button.title = ""
             button.attributedTitle = NSAttributedString(string: "")
-            button.toolTip = "PearchHA is starting"
-            button.setAccessibilityLabel("PearchHA is starting")
+            let starting = String(localized: "PearchHA is starting")
+            button.toolTip = starting
+            button.setAccessibilityLabel(starting)
             positionLoadingIndicator(indicator, in: button)
             indicator.startAnimation(nil)
             return

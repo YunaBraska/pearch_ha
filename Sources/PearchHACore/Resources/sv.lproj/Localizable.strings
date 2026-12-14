@@ -168,6 +168,7 @@
 "History Detail Refresh" = "Historik Detalj uppdatering";
 "History sync" = "Synkronisera historik";
 "History unavailable" = "Historik ej tillgänglig";
+"Home Assistant addresses:\n%@\n%@\n\nReopen PearchHA to use the imported settings. Passwords and tokens are not copied. An existing saved sign-in may be used for these addresses on reopen." = "Home Assistant-adresser:\n%@\n%@\n\nÖppna PearchHA igen för att använda de importerade inställningarna. Lösenord och token kopieras inte. En redan sparad inloggning kan användas för adresserna när du öppnar appen igen.";
 "Icons" = "Ikoner";
 "Identity" = "Identitet";
 "Illuminance (lx)" = "Belysningsstyrka (lx)";
@@ -218,6 +219,7 @@
 "No matching values" = "Inga matchande värden";
 "No matching values." = "Inga matchande värden.";
 "No recent issues" = "Inga senaste frågor";
+"No saved Home Assistant address" = "Ingen sparad Home Assistant-adress";
 "No total" = "Totalt";
 "No values yet" = "Inga värden ännu";
 "None" = "Ingen";
@@ -238,6 +240,7 @@
 "PearchHA Settings" = "Inställningar för PearchHA";
 "PearchHA connects to the Home Assistant addresses you configure. It reads your Home Assistant address and the access token (or browser sign-in) you provide, plus the entity states needed to show your values. Optional This Mac sensors read aggregate CPU, memory, battery and thermal state. These local readings stay in memory on this Mac and are not sent to Home Assistant or the developer." = "PearchHA ansluter till de Home Assistant-adresser du anger. Appen läser din Home Assistant-adress och den åtkomsttoken eller webbinloggning du anger samt de entitetstillstånd som krävs för visningen. Datorns valfria sensorer läser sammanställda värden för CPU, minne, batteri och värmebelastning. Värdena stannar i datorns minne och skickas varken till Home Assistant eller till utvecklaren.";
 "PearchHA includes no analytics or advertising. Home Assistant credentials and entity data are not sent to the developer. Direct-download builds contact GitHub and the update feed to check for app updates, which exposes ordinary connection information such as your IP address and app version. App Store builds use Apple’s update system. Links open in your browser only when you choose them." = "PearchHA innehåller ingen användningsanalys eller reklam. Utvecklaren får inte dina inloggningsuppgifter till Home Assistant eller dina entitetsdata. Direktnedladdade versioner söker efter uppdateringar via GitHub och uppdateringsflödet. Då syns vanliga anslutningsuppgifter som IP-adress och appversion. Versioner från App Store använder Apples uppdateringssystem. Länkar öppnas i webbläsaren först när du väljer dem.";
+"PearchHA is starting" = "PearchHA startar";
 "PearchHA, version %@" = "Ladda ner PearchHA, version %@";
 "Percent" = "Procent";
 "Pick the rooms and sensors you want to keep an eye on." = "Välj de rum och sensorer du vill hålla ett öga på.";
@@ -297,6 +300,8 @@
 "Select all" = "Välj alla modeller";
 "Select an entity" = "Välj en enhet";
 "Selection settings error: %@" = "Fel i urvalsinställningar: %@";
+"Self-signed certificates: allowed" = "Självsignerade certifikat: tillåtna";
+"Self-signed certificates: strict validation" = "Självsignerade certifikat: strikt kontroll";
 "Send message" = "Skicka meddelande till oss";
 "Send message to %@" = "Skicka meddelande till %@";
 "Server: %@" = "Server: %@";

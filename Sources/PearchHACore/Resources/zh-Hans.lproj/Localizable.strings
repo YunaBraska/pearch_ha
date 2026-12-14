@@ -168,6 +168,7 @@
 "History Detail Refresh" = "历史详情 刷新";
 "History sync" = "历史同步";
 "History unavailable" = "历史无法访问";
+"Home Assistant addresses:\n%@\n%@\n\nReopen PearchHA to use the imported settings. Passwords and tokens are not copied. An existing saved sign-in may be used for these addresses on reopen." = "Home Assistant 地址:\n%@\n%@\n\n重新打开 PearchHA 即可使用导入的设置。密码和令牌不会被拷贝。重新打开时，可能会使用已保存的登录信息访问这些地址。";
 "Icons" = "圣像";
 "Identity" = "身份";
 "Illuminance (lx)" = "照度(lx)";
@@ -218,6 +219,7 @@
 "No matching values" = "没有匹配值";
 "No matching values." = "没有匹配的值。";
 "No recent issues" = "没有最近的问题";
+"No saved Home Assistant address" = "没有已存储的 Home Assistant 地址";
 "No total" = "无共计";
 "No values yet" = "尚无值";
 "None" = "无";
@@ -238,6 +240,7 @@
 "PearchHA Settings" = "PearchHA设置";
 "PearchHA connects to the Home Assistant addresses you configure. It reads your Home Assistant address and the access token (or browser sign-in) you provide, plus the entity states needed to show your values. Optional This Mac sensors read aggregate CPU, memory, battery and thermal state. These local readings stay in memory on this Mac and are not sent to Home Assistant or the developer." = "PearchHA 连接到你配置的 Home Assistant 地址。它读取 Home Assistant 地址、你提供的访问令牌或浏览器登录信息，以及显示数值所需的实体状态。可选的本机传感器读取 CPU、内存、电池和散热状况的汇总数据。这些读数仅保留在本机内存中，不会发送给 Home Assistant 或开发者。";
 "PearchHA includes no analytics or advertising. Home Assistant credentials and entity data are not sent to the developer. Direct-download builds contact GitHub and the update feed to check for app updates, which exposes ordinary connection information such as your IP address and app version. App Store builds use Apple’s update system. Links open in your browser only when you choose them." = "PearchHA 不包含分析工具或广告。Home Assistant 凭据和实体数据不会发送给开发者。直接下载的版本会访问 GitHub 和更新源来检查更新，这会暴露 IP 地址及应用版本等常规连接信息。App Store 版本使用 Apple 的更新系统。只有你选择链接时，链接才会在浏览器中打开。";
+"PearchHA is starting" = "PearchHA 正在启动";
 "PearchHA, version %@" = "PearchHA，%@版";
 "Percent" = "百分比";
 "Pick the rooms and sensors you want to keep an eye on." = "选择您想要监控的房间和传感器。";
@@ -297,6 +300,8 @@
 "Select all" = "选择所有";
 "Select an entity" = "选择一个实体";
 "Selection settings error: %@" = "选择设置错误: %@";
+"Self-signed certificates: allowed" = "自签名证书：允许";
+"Self-signed certificates: strict validation" = "自签名证书：严格验证";
 "Send message" = "发送消息";
 "Send message to %@" = "发送消息给 %@";
 "Server: %@" = "服务器: %@";

@@ -168,6 +168,7 @@
 "History Detail Refresh" = "Tarih Detayları Yenile";
 "History sync" = "Tarih senkronize et";
 "History unavailable" = "Tarih mevcut değil";
+"Home Assistant addresses:\n%@\n%@\n\nReopen PearchHA to use the imported settings. Passwords and tokens are not copied. An existing saved sign-in may be used for these addresses on reopen." = "Home Assistant adresleri:\n%@\n%@\n\nİçe aktarılan ayarları kullanmak için PearchHA uygulamasını yeniden açın. Parolalar ve belirteçler kopyalanmaz. Yeniden açıldığında bu adresler için daha önce kaydedilmiş bir oturum kullanılabilir.";
 "Icons" = "İkonlar";
 "Identity" = "Kimlik";
 "Illuminance (lx)" = "Işıklandırma (lx)";
@@ -218,6 +219,7 @@
 "No matching values" = "Uyumlu değer yok";
 "No matching values." = "Uyumlu değer yok.";
 "No recent issues" = "Son sorun yok";
+"No saved Home Assistant address" = "Kayıtlı Home Assistant adresi yok";
 "No total" = "Toplam yok";
 "No values yet" = "Değer yok";
 "None" = "Yok";
@@ -238,6 +240,7 @@
 "PearchHA Settings" = "PearchHA Ayarları";
 "PearchHA connects to the Home Assistant addresses you configure. It reads your Home Assistant address and the access token (or browser sign-in) you provide, plus the entity states needed to show your values. Optional This Mac sensors read aggregate CPU, memory, battery and thermal state. These local readings stay in memory on this Mac and are not sent to Home Assistant or the developer." = "PearchHA yapılandırdığınız Home Assistant adreslerine bağlanır. Home Assistant adresinizi, erişim belirtecinizi veya tarayıcı oturumunuzu ve değerleri göstermek için gereken varlık durumlarını okur. İsteğe bağlı yerel sensörler CPU, bellek, pil ve ısı durumunun genel değerlerini okur. Bu veriler Mac’in belleğinde kalır, Home Assistant veya geliştiriciye gönderilmez.";
 "PearchHA includes no analytics or advertising. Home Assistant credentials and entity data are not sent to the developer. Direct-download builds contact GitHub and the update feed to check for app updates, which exposes ordinary connection information such as your IP address and app version. App Store builds use Apple’s update system. Links open in your browser only when you choose them." = "PearchHA kullanım analizi veya reklam içermez. Home Assistant kimlik bilgileri ve varlık verileri geliştiriciye gönderilmez. Doğrudan indirilen sürümler güncellemeleri denetlemek için GitHub ve güncelleme akışına bağlanır. IP adresi ve uygulama sürümü gibi olağan bağlantı bilgileri görünür. App Store sürümleri Apple güncelleme sistemini kullanır. Bağlantılar yalnızca seçtiğinizde tarayıcıda açılır.";
+"PearchHA is starting" = "PearchHA başlatılıyor";
 "PearchHA, version %@" = "PearchHA, %@ sürümü";
 "Percent" = "Yüzde";
 "Pick the rooms and sensors you want to keep an eye on." = "Göz kulak olmak istediğiniz odaları ve sensörleri seçin.";
@@ -297,6 +300,8 @@
 "Select all" = "Hepsini Seç";
 "Select an entity" = "Bir varlık seç";
 "Selection settings error: %@" = "Seçim ayarları hatası: %@";
+"Self-signed certificates: allowed" = "Kendinden imzalı sertifikalar: izin veriliyor";
+"Self-signed certificates: strict validation" = "Kendinden imzalı sertifikalar: sıkı doğrulama";
 "Send message" = "Mesaj gönder";
 "Send message to %@" = "%@'e mesaj gönder";
 "Server: %@" = "Sunucu: %@";
