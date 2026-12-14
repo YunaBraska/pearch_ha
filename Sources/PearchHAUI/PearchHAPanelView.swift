@@ -529,17 +529,17 @@ public struct PearchHAPanelView: View {
 
     private var loadingState: some View {
         PearchHALoadingState(
-            title: "Connecting…",
-            message: "Reaching your Home Assistant and loading values."
+            title: String(localized: "Connecting…"),
+            message: String(localized: "Reaching your Home Assistant and loading values.")
         )
     }
 
     private var connectedEmptyState: some View {
         PearchHAEmptyState(
             systemImage: "square.dashed",
-            title: "No values yet",
-            message: "Pick the rooms and sensors you want to keep an eye on.",
-            actionTitle: "Choose values…",
+            title: String(localized: "No values yet"),
+            message: String(localized: "Pick the rooms and sensors you want to keep an eye on."),
+            actionTitle: String(localized: "Choose values…"),
             actionSystemImage: "slider.horizontal.3",
             actionDisabled: snapshot.availableRooms.isEmpty,
             action: { openSettings() }
@@ -554,16 +554,16 @@ public struct PearchHAPanelView: View {
     private var connectionForm: some View {
         if oauthState == .signingIn {
             PearchHALoadingState(
-                title: "Signing in…",
-                message: "Approve access to Home Assistant in your browser."
+                title: String(localized: "Signing in…"),
+                message: String(localized: "Approve access to Home Assistant in your browser.")
             )
         } else {
             PearchHAEmptyState(
                 systemImage: "antenna.radiowaves.left.and.right",
-                title: "Not connected",
+                title: String(localized: "Not connected"),
                 message: snapshot.failureDescription
-                    ?? "Connect PearchHA to your Home Assistant in Settings.",
-                actionTitle: "Open Settings…",
+                    ?? String(localized: "Connect PearchHA to your Home Assistant in Settings."),
+                actionTitle: String(localized: "Open Settings…"),
                 actionSystemImage: "gearshape",
                 actionDisabled: false,
                 action: { openSettings() }
@@ -894,20 +894,20 @@ public struct PearchHAPanelView: View {
     ) -> NSMenu {
         let menu = NSMenu()
         menu.addItem(toggleMenuItem(
-            title: "Show in Bar",
+            title: String(localized: "Show in Bar"),
             isOn: snapshot.menuBarDisplayConfiguration.isPromoted(entity.id)
         ) {
             model.setMenuBarEntity(entity.id, isVisible: !snapshot.menuBarDisplayConfiguration.isPromoted(entity.id))
         })
         menu.addItem(.separator())
 
-        let iconMenuItem = NSMenuItem(title: "Set icon", action: nil, keyEquivalent: "")
+        let iconMenuItem = NSMenuItem(title: String(localized: "Set icon"), action: nil, keyEquivalent: "")
         iconMenuItem.submenu = iconSelectionMenu(for: entity)
         menu.addItem(iconMenuItem)
         if Self.entityContextMenuContainsSettingsAction(onOpenEntitySettings: onOpenEntitySettings),
            let onOpenEntitySettings {
             menu.addItem(.separator())
-            menu.addItem(actionMenuItem(title: "Settings", systemImage: "gearshape") {
+            menu.addItem(actionMenuItem(title: String(localized: "Settings"), systemImage: "gearshape") {
                 onOpenEntitySettings(entity.id)
             })
         }
@@ -915,21 +915,21 @@ public struct PearchHAPanelView: View {
         if contextPresentation.isPromotedToMenuBar {
             menu.addItem(.separator())
             menu.addItem(toggleMenuItem(
-                title: "Show Icon",
+                title: String(localized: "Show Icon"),
                 isOn: snapshot.menuBarDisplayConfiguration.itemConfiguration(for: entity.id).showsEntityIcon
             ) {
                 let configuration = snapshot.menuBarDisplayConfiguration.itemConfiguration(for: entity.id)
                 model.setShowsEntityIcon(entity.id, showsEntityIcon: !configuration.showsEntityIcon)
             })
             menu.addItem(toggleMenuItem(
-                title: "Show Label",
+                title: String(localized: "Show Label"),
                 isOn: snapshot.menuBarDisplayConfiguration.itemConfiguration(for: entity.id).showsLabel
             ) {
                 let configuration = snapshot.menuBarDisplayConfiguration.itemConfiguration(for: entity.id)
                 model.setMenuBarShowsLabel(entity.id, showsLabel: !configuration.showsLabel)
             })
             menu.addItem(toggleMenuItem(
-                title: "Show Unit",
+                title: String(localized: "Show Unit"),
                 isOn: snapshot.menuBarDisplayConfiguration.itemConfiguration(for: entity.id).showsUnit
             ) {
                 let configuration = snapshot.menuBarDisplayConfiguration.itemConfiguration(for: entity.id)
@@ -948,7 +948,7 @@ public struct PearchHAPanelView: View {
         let menu = NSMenu()
         let automaticSymbol = entityIconName(for: entity) ?? "questionmark.circle"
         menu.addItem(actionMenuItem(
-            title: "Automatic icon",
+            title: String(localized: "Automatic icon"),
             systemImage: automaticSymbol
         ) {
             model.setCustomEntityIcon(entity.id, symbolName: nil)

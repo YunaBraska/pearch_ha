@@ -22,13 +22,13 @@ public struct PearchHASettingsView: View {
         /// The sidebar rail label.
         var title: String {
             switch self {
-            case .general: "General"
-            case .connection: "Connection"
-            case .entities: "Entities"
-            case .appearance: "Appearance"
-            case .diagnostics: "Diagnostics"
-            case .privacy: "Privacy"
-            case .about: "About"
+            case .general: String(localized: "General")
+            case .connection: String(localized: "Connection")
+            case .entities: String(localized: "Entities")
+            case .appearance: String(localized: "Appearance")
+            case .diagnostics: String(localized: "Diagnostics")
+            case .privacy: String(localized: "Privacy")
+            case .about: String(localized: "About")
             }
         }
 
@@ -339,9 +339,9 @@ public struct PearchHASettingsView: View {
     }
 
     private var connectionTab: some View {
-        settingsPage(title: "Connection", systemImage: Tab.connection.systemImage) {
+        settingsPage(title: String(localized: "Connection"), systemImage: Tab.connection.systemImage) {
             settingsCard {
-                settingsSection(title: "Addresses & access", systemImage: "network") {
+                settingsSection(title: String(localized: "Addresses & access"), systemImage: "network") {
                     PearchHAConnectionFormFields(
                         model: model,
                         snapshot: snapshot,
@@ -405,9 +405,9 @@ public struct PearchHASettingsView: View {
     /// more specific section. Appearance (theme/accent) lives in the Appearance
     /// section, so it is intentionally not duplicated here.
     private var generalTab: some View {
-        settingsPage(title: "General", systemImage: Tab.general.systemImage) {
+        settingsPage(title: String(localized: "General"), systemImage: Tab.general.systemImage) {
             settingsCard {
-                settingsSection(title: "Startup", systemImage: "power") {
+                settingsSection(title: String(localized: "Startup"), systemImage: "power") {
                     VStack(alignment: .leading, spacing: PearchHASpacing.sm - 2) {
                         Toggle("Launch at login", isOn: launchAtLoginBinding)
                             .fixedSize(horizontal: false, vertical: true)
@@ -418,15 +418,15 @@ public struct PearchHASettingsView: View {
                             .fixedSize(horizontal: false, vertical: true)
                         if launchAtLoginPermissionDenied {
                             PearchHAPermissionState(
-                                title: "Couldn't enable launch at login",
-                                message: "Open System Settings > General > Login Items and allow PearchHA."
+                                title: String(localized: "Couldn't enable launch at login"),
+                                message: String(localized: "Open System Settings > General > Login Items and allow PearchHA.")
                             )
                         }
                     }
                 }
             }
             settingsCard {
-                settingsSection(title: "Keyboard", systemImage: "keyboard") {
+                settingsSection(title: String(localized: "Keyboard"), systemImage: "keyboard") {
                     VStack(alignment: .leading, spacing: PearchHASpacing.sm) {
                         shortcutRow(label: "Open settings", keys: "⌘ ,")
                         settingsSectionDivider
@@ -473,9 +473,9 @@ public struct PearchHASettingsView: View {
     /// their bindings (and persistence) with the General section, and a reset to
     /// the shipped display-preference defaults.
     private var appearanceTab: some View {
-        settingsPage(title: "Appearance", systemImage: Tab.appearance.systemImage) {
+        settingsPage(title: String(localized: "Appearance"), systemImage: Tab.appearance.systemImage) {
             settingsCard {
-                settingsSection(title: "Theme & accent", systemImage: "paintbrush") {
+                settingsSection(title: String(localized: "Theme & accent"), systemImage: "paintbrush") {
                     VStack(alignment: .leading, spacing: 10) {
                         settingsControlRow("Text size") {
                             Picker("Text size", selection: Binding(
@@ -501,7 +501,7 @@ public struct PearchHASettingsView: View {
                 }
             }
             settingsCard {
-                settingsSection(title: "Preview", systemImage: "eye") {
+                settingsSection(title: String(localized: "Preview"), systemImage: "eye") {
                     VStack(alignment: .leading, spacing: PearchHASpacing.md) {
                         PearchHAAppearancePreview(preferences: displayPreferences)
                         appearanceDashboardSample
@@ -509,7 +509,7 @@ public struct PearchHASettingsView: View {
                 }
             }
             settingsCard {
-                settingsSection(title: "Menu bar", systemImage: "menubar.rectangle") {
+                settingsSection(title: String(localized: "Menu bar"), systemImage: "menubar.rectangle") {
                     VStack(alignment: .leading, spacing: 10) {
                         settingsControlRow("Style") {
                             Picker("Menu bar style", selection: menuBarAppearanceBinding) {
@@ -537,7 +537,7 @@ public struct PearchHASettingsView: View {
                 }
             }
             settingsCard {
-                settingsSection(title: "Dashboard", systemImage: "rectangle.grid.1x2") {
+                settingsSection(title: String(localized: "Dashboard"), systemImage: "rectangle.grid.1x2") {
                     VStack(alignment: .leading, spacing: PearchHASpacing.sm + 2) {
                         settingsControlRow("Row density") {
                             Picker("Row density", selection: rowDensityBinding) {
@@ -587,7 +587,7 @@ public struct PearchHASettingsView: View {
                 }
             }
             settingsCard {
-                settingsSection(title: "Reset", systemImage: "arrow.counterclockwise") {
+                settingsSection(title: String(localized: "Reset"), systemImage: "arrow.counterclockwise") {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Restore the display preferences (menu-bar appearance, theme, and accent) to their defaults. Your connection and entities are not changed.")
                             .pearchHAFont(.caption)
@@ -623,7 +623,7 @@ public struct PearchHASettingsView: View {
                 icon: "thermometer.medium",
                 iconActive: true,
                 label: "Living room",
-                subtitle: "Temperature",
+                subtitle: String(localized: "Temperature"),
                 preview: {
                     MicroMeter(fraction: 0.62, color: accent, trackColor: palette.meterTrack)
                         .frame(width: 54, height: 6)
@@ -715,39 +715,39 @@ public struct PearchHASettingsView: View {
     /// This is the only place a manual refresh lives.
     private var diagnosticsTab: some View {
         let health = entityHealth
-        return settingsPage(title: "Diagnostics", systemImage: Tab.diagnostics.systemImage) {
+        return settingsPage(title: String(localized: "Diagnostics"), systemImage: Tab.diagnostics.systemImage) {
             settingsCard {
-                settingsSection(title: "Connection", systemImage: "antenna.radiowaves.left.and.right") {
+                settingsSection(title: String(localized: "Connection"), systemImage: "antenna.radiowaves.left.and.right") {
                     diagnosticsConnectionContent
                 }
             }
             settingsCard {
-                settingsSection(title: "Retry & backoff", systemImage: "arrow.triangle.2.circlepath") {
+                settingsSection(title: String(localized: "Retry & backoff"), systemImage: "arrow.triangle.2.circlepath") {
                     diagnosticsRetryContent
                 }
             }
             settingsCard {
-                settingsSection(title: "Traffic", systemImage: "arrow.up.arrow.down") {
+                settingsSection(title: String(localized: "Traffic"), systemImage: "arrow.up.arrow.down") {
                     diagnosticsTrafficContent
                 }
             }
             settingsCard {
-                settingsSection(title: "Recent issues", systemImage: "list.bullet.rectangle") {
+                settingsSection(title: String(localized: "Recent issues"), systemImage: "list.bullet.rectangle") {
                     diagnosticsRecentIssuesContent
                 }
             }
             settingsCard {
-                settingsSection(title: "Entity health", systemImage: "heart.text.square") {
+                settingsSection(title: String(localized: "Entity health"), systemImage: "heart.text.square") {
                     diagnosticsHealthContent(health)
                 }
             }
             settingsCard {
-                settingsSection(title: "Updates", systemImage: "clock.arrow.circlepath") {
+                settingsSection(title: String(localized: "Updates"), systemImage: "clock.arrow.circlepath") {
                     diagnosticsUpdatesContent
                 }
             }
             settingsCard {
-                settingsSection(title: "History sync", systemImage: "chart.line.uptrend.xyaxis") {
+                settingsSection(title: String(localized: "History sync"), systemImage: "chart.line.uptrend.xyaxis") {
                     diagnosticsHistorySyncContent
                 }
             }
@@ -770,7 +770,7 @@ public struct PearchHASettingsView: View {
             }
             if let detail = model.snapshot.failureDescription {
                 PearchHAErrorState(
-                    title: "Last error",
+                    title: String(localized: "Last error"),
                     message: detail,
                     style: .inline,
                     accessibilityPrefix: "Connection error"
@@ -849,8 +849,8 @@ public struct PearchHASettingsView: View {
             PearchHAStateView(
                 systemImage: "checkmark.seal",
                 symbolTint: PearchHATheme.ok,
-                title: "No recent issues",
-                message: "Connection problems, reconnects, and recoveries will appear here.",
+                title: String(localized: "No recent issues"),
+                message: String(localized: "Connection problems, reconnects, and recoveries will appear here."),
                 emphasis: .inline
             )
         } else {
@@ -930,15 +930,15 @@ public struct PearchHASettingsView: View {
         if health.totalVisible == 0 {
             PearchHAStateView(
                 systemImage: "tray",
-                title: "No values yet",
-                message: "Connect and select some values to see their health here.",
+                title: String(localized: "No values yet"),
+                message: String(localized: "Connect and select some values to see their health here."),
                 emphasis: .inline
             )
         } else if health.warningCount == 0 {
             PearchHAStateView(
                 systemImage: "checkmark.seal",
                 symbolTint: PearchHATheme.ok,
-                title: "All values healthy",
+                title: String(localized: "All values healthy"),
                 message: "\(health.totalVisible) visible \(health.totalVisible == 1 ? "value is" : "values are") reporting normally.",
                 emphasis: .inline
             )
@@ -1002,17 +1002,17 @@ public struct PearchHASettingsView: View {
                     .labelsHidden()
             }
             diagnosticsRefreshSlider(
-                title: "Menu Bar Refresh",
+                title: String(localized: "Menu Bar Refresh"),
                 value: displayPreferences.menuBarRefreshInterval.displayName,
                 binding: menuBarRefreshIntervalIndexBinding
             )
             diagnosticsRefreshSlider(
-                title: "Data Sync",
+                title: String(localized: "Data Sync"),
                 value: displayPreferences.dataSyncInterval.displayName,
                 binding: dataSyncIntervalIndexBinding
             )
             diagnosticsRefreshSlider(
-                title: "History Detail Refresh",
+                title: String(localized: "History Detail Refresh"),
                 value: displayPreferences.historyDetailRefreshInterval.displayName,
                 binding: historyDetailRefreshIntervalIndexBinding
             )
@@ -1126,26 +1126,26 @@ public struct PearchHASettingsView: View {
     /// Privacy statement: a static, honest summary of what PearchHA reads, where
     /// credentials live, and the connections used by each distribution channel.
     private var privacyTab: some View {
-        settingsPage(title: "Privacy", systemImage: Tab.privacy.systemImage) {
+        settingsPage(title: String(localized: "Privacy"), systemImage: Tab.privacy.systemImage) {
             settingsCard {
-                settingsSection(title: "What PearchHA reads", systemImage: "doc.text.magnifyingglass") {
+                settingsSection(title: String(localized: "What PearchHA reads"), systemImage: "doc.text.magnifyingglass") {
                     Text("PearchHA connects to the Home Assistant addresses you configure. It reads your Home Assistant address and the access token (or browser sign-in) you provide, plus the entity states needed to show your values. Optional This Mac sensors read aggregate CPU, memory, battery and thermal state. These local readings stay in memory on this Mac and are not sent to Home Assistant or the developer.")
                         .pearchHAFont(.callout)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 settingsSectionDivider
-                settingsSection(title: "Where credentials live", systemImage: "key") {
+                settingsSection(title: String(localized: "Where credentials live"), systemImage: "key") {
                     Text("Your access and refresh tokens are stored in the macOS Keychain on this Mac. They are never written to the configuration file and never shown in this window.")
                         .pearchHAFont(.callout)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 settingsSectionDivider
-                settingsSection(title: "Retention and removal", systemImage: "trash") {
+                settingsSection(title: String(localized: "Retention and removal"), systemImage: "trash") {
                     Text("Entity history is cached in memory while the app runs. Your connection and display preferences remain on this Mac until you remove them. Signing out removes the saved sign-in session. You can revoke a token in your Home Assistant profile at any time. Protected custom-action values remain in Keychain until the corresponding action is removed.")
                         .pearchHAFont(.callout).fixedSize(horizontal: false, vertical: true)
                 }
                 settingsSectionDivider
-                settingsSection(title: "Network and updates", systemImage: "hand.raised") {
+                settingsSection(title: String(localized: "Network and updates"), systemImage: "hand.raised") {
                     Text("PearchHA includes no analytics or advertising. Home Assistant credentials and entity data are not sent to the developer. Direct-download builds contact GitHub and the update feed to check for app updates, which exposes ordinary connection information such as your IP address and app version. App Store builds use Apple’s update system. Links open in your browser only when you choose them.")
                         .pearchHAFont(.callout)
                         .fixedSize(horizontal: false, vertical: true)
@@ -1300,7 +1300,7 @@ public struct PearchHASettingsView: View {
     }
 
     private var aboutTab: some View {
-        settingsPage(title: "About", systemImage: Tab.about.systemImage) {
+        settingsPage(title: String(localized: "About"), systemImage: Tab.about.systemImage) {
             aboutIdentityCard
             aboutDetailsCard
             #if !PEARCHHA_APP_STORE
@@ -1356,7 +1356,7 @@ public struct PearchHASettingsView: View {
     /// repository as browser links.
     private var aboutDetailsCard: some View {
         settingsCard {
-            settingsSection(title: "Details", systemImage: "info.circle") {
+            settingsSection(title: String(localized: "Details"), systemImage: "info.circle") {
                 VStack(alignment: .leading, spacing: 8) {
                     settingsControlRow("License") {
                         Link("MIT License", destination: Self.licenseURL)
@@ -1409,7 +1409,7 @@ public struct PearchHASettingsView: View {
     #if !PEARCHHA_APP_STORE
     private var aboutSupportCard: some View {
         settingsCard {
-            settingsSection(title: "Support", systemImage: "heart") {
+            settingsSection(title: String(localized: "Support"), systemImage: "heart") {
                 VStack(alignment: .leading, spacing: 10) {
                     HStack(spacing: 8) {
                         aboutSupportLink("GitHub Sponsors", systemImage: "heart.fill", destination: Self.sponsorsURL)
@@ -2132,7 +2132,7 @@ public struct PearchHASettingsView: View {
         let showsAverageSection = viewState.canAverageEntity(entity.id)
         return VStack(alignment: .leading, spacing: PearchHASpacing.md) {
             settingsCard {
-                settingsSection(title: "Identity", systemImage: "info.circle") {
+                settingsSection(title: String(localized: "Identity"), systemImage: "info.circle") {
                     entityIdentitySection(metadata.inspectorFields, links: links)
                     if let local = LocalMacSensor(entityID: entity.id) {
                         Text(local.explanation).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
@@ -2141,24 +2141,24 @@ public struct PearchHASettingsView: View {
                 }
             }
             settingsCard {
-                settingsSection(title: "Display", systemImage: "textformat.size") {
+                settingsSection(title: String(localized: "Display"), systemImage: "textformat.size") {
                     displaySectionControls(for: entity, configuration: configuration, isPromoted: isPromoted)
                 }
             }
             if showsAverageSection {
                 settingsCard {
-                    settingsSection(title: "Average", systemImage: "sum") {
+                    settingsSection(title: String(localized: "Average"), systemImage: "sum") {
                         averageSectionControls(for: entity)
                     }
                 }
             }
             settingsCard {
-                settingsSection(title: "Menu bar", systemImage: "menubar.rectangle") {
+                settingsSection(title: String(localized: "Menu bar"), systemImage: "menubar.rectangle") {
                     menuBarSectionControls(for: entity, isPromoted: isPromoted)
                 }
             }
             settingsCard {
-                settingsSection(title: "Thresholds", systemImage: "bell.badge") {
+                settingsSection(title: String(localized: "Thresholds"), systemImage: "bell.badge") {
                     menuBarThresholdControls(for: entity, configuration: configuration)
                 }
             }
@@ -2710,53 +2710,53 @@ public struct PearchHASettingsView: View {
 
         groups.append(
             UnitSelectionGroup(
-                title: "General",
+                title: String(localized: "General"),
                 options: [
-                    UnitSelectionOption(title: "Number", displayUnit: .number, displayUnitSymbol: nil),
-                    UnitSelectionOption(title: "Compact (SI)", displayUnit: .compact, displayUnitSymbol: nil),
-                    UnitSelectionOption(title: "Percent", displayUnit: .percent, displayUnitSymbol: nil),
-                    UnitSelectionOption(title: "Duration", displayUnit: .duration, displayUnitSymbol: nil),
-                    UnitSelectionOption(title: "Illuminance (lx)", displayUnit: .illuminance, displayUnitSymbol: hasUnit ? "lx" : nil),
-                    UnitSelectionOption(title: "Bytes", displayUnit: .bytes, displayUnitSymbol: nil),
-                    UnitSelectionOption(title: "Data rate", displayUnit: .dataRate, displayUnitSymbol: nil)
+                    UnitSelectionOption(title: String(localized: "Number"), displayUnit: .number, displayUnitSymbol: nil),
+                    UnitSelectionOption(title: String(localized: "Compact (SI)"), displayUnit: .compact, displayUnitSymbol: nil),
+                    UnitSelectionOption(title: String(localized: "Percent"), displayUnit: .percent, displayUnitSymbol: nil),
+                    UnitSelectionOption(title: String(localized: "Duration"), displayUnit: .duration, displayUnitSymbol: nil),
+                    UnitSelectionOption(title: String(localized: "Illuminance (lx)"), displayUnit: .illuminance, displayUnitSymbol: hasUnit ? "lx" : nil),
+                    UnitSelectionOption(title: String(localized: "Bytes"), displayUnit: .bytes, displayUnitSymbol: nil),
+                    UnitSelectionOption(title: String(localized: "Data rate"), displayUnit: .dataRate, displayUnitSymbol: nil)
                 ]
             )
         )
         groups.append(
             UnitSelectionGroup(
-                title: "Temperature",
+                title: String(localized: "Temperature"),
                 options: [
-                    UnitSelectionOption(title: "Celsius", displayUnit: .celsius, displayUnitSymbol: nil),
-                    UnitSelectionOption(title: "Fahrenheit", displayUnit: .fahrenheit, displayUnitSymbol: nil),
-                    UnitSelectionOption(title: "Kelvin", displayUnit: .kelvin, displayUnitSymbol: nil)
+                    UnitSelectionOption(title: String(localized: "Celsius"), displayUnit: .celsius, displayUnitSymbol: nil),
+                    UnitSelectionOption(title: String(localized: "Fahrenheit"), displayUnit: .fahrenheit, displayUnitSymbol: nil),
+                    UnitSelectionOption(title: String(localized: "Kelvin"), displayUnit: .kelvin, displayUnitSymbol: nil)
                 ]
             )
         )
         groups.append(
             UnitSelectionGroup(
-                title: "Icons",
+                title: String(localized: "Icons"),
                 options: [
-                    UnitSelectionOption(title: "Battery icon", displayUnit: .batteryIcon, displayUnitSymbol: nil),
-                    UnitSelectionOption(title: "Signal icon", displayUnit: .signalIcon, displayUnitSymbol: nil),
-                    UnitSelectionOption(title: "Sound icon", displayUnit: .soundIcon, displayUnitSymbol: nil),
-                    UnitSelectionOption(title: "Brightness icon", displayUnit: .brightnessIcon, displayUnitSymbol: nil),
-                    UnitSelectionOption(title: "Thermometer icon", displayUnit: .thermometerIcon, displayUnitSymbol: nil)
+                    UnitSelectionOption(title: String(localized: "Battery icon"), displayUnit: .batteryIcon, displayUnitSymbol: nil),
+                    UnitSelectionOption(title: String(localized: "Signal icon"), displayUnit: .signalIcon, displayUnitSymbol: nil),
+                    UnitSelectionOption(title: String(localized: "Sound icon"), displayUnit: .soundIcon, displayUnitSymbol: nil),
+                    UnitSelectionOption(title: String(localized: "Brightness icon"), displayUnit: .brightnessIcon, displayUnitSymbol: nil),
+                    UnitSelectionOption(title: String(localized: "Thermometer icon"), displayUnit: .thermometerIcon, displayUnitSymbol: nil)
                 ]
             )
         )
 
         let scaledGroups: [UnitSelectionGroup] = [
-            unitScaleGroup(title: "Power", displayUnit: .power, symbols: ["nW", "µW", "mW", "W", "kW", "MW", "GW"]),
-            unitScaleGroup(title: "Energy", displayUnit: .energy, symbols: ["nWh", "µWh", "mWh", "Wh", "kWh", "MWh", "GWh"]),
-            unitScaleGroup(title: "Current", displayUnit: .number, symbols: ["nA", "µA", "mA", "A", "kA", "MA", "GA"]),
-            unitScaleGroup(title: "Voltage", displayUnit: .number, symbols: ["nV", "µV", "mV", "V", "kV", "MV", "GV"]),
-            unitScaleGroup(title: "Frequency", displayUnit: .number, symbols: ["nHz", "µHz", "mHz", "Hz", "kHz", "MHz", "GHz"]),
-            unitScaleGroup(title: "Volume", displayUnit: .number, symbols: ["nL", "µL", "mL", "L", "kL", "ML", "GL"]),
-            unitScaleGroup(title: "Pressure", displayUnit: .number, symbols: ["nPa", "µPa", "mPa", "Pa", "hPa", "kPa", "MPa", "GPa"]),
-            unitScaleGroup(title: "Storage", displayUnit: .bytes, symbols: ["B", "KB", "MB", "GB", "TB", "PB", "EB"]),
-            unitScaleGroup(title: "Transfer rate", displayUnit: .dataRate, symbols: ["B/s", "KB/s", "MB/s", "GB/s", "TB/s", "PB/s"]),
-            unitScaleGroup(title: "Concentration", displayUnit: .number, symbols: ["ng/m³", "µg/m³", "mg/m³", "g/m³", "kg/m³"]),
-            unitScaleGroup(title: "Parts", displayUnit: .number, symbols: ["ppb", "ppm"])
+            unitScaleGroup(title: String(localized: "Power"), displayUnit: .power, symbols: ["nW", "µW", "mW", "W", "kW", "MW", "GW"]),
+            unitScaleGroup(title: String(localized: "Energy"), displayUnit: .energy, symbols: ["nWh", "µWh", "mWh", "Wh", "kWh", "MWh", "GWh"]),
+            unitScaleGroup(title: String(localized: "Current"), displayUnit: .number, symbols: ["nA", "µA", "mA", "A", "kA", "MA", "GA"]),
+            unitScaleGroup(title: String(localized: "Voltage"), displayUnit: .number, symbols: ["nV", "µV", "mV", "V", "kV", "MV", "GV"]),
+            unitScaleGroup(title: String(localized: "Frequency"), displayUnit: .number, symbols: ["nHz", "µHz", "mHz", "Hz", "kHz", "MHz", "GHz"]),
+            unitScaleGroup(title: String(localized: "Volume"), displayUnit: .number, symbols: ["nL", "µL", "mL", "L", "kL", "ML", "GL"]),
+            unitScaleGroup(title: String(localized: "Pressure"), displayUnit: .number, symbols: ["nPa", "µPa", "mPa", "Pa", "hPa", "kPa", "MPa", "GPa"]),
+            unitScaleGroup(title: String(localized: "Storage"), displayUnit: .bytes, symbols: ["B", "KB", "MB", "GB", "TB", "PB", "EB"]),
+            unitScaleGroup(title: String(localized: "Transfer rate"), displayUnit: .dataRate, symbols: ["B/s", "KB/s", "MB/s", "GB/s", "TB/s", "PB/s"]),
+            unitScaleGroup(title: String(localized: "Concentration"), displayUnit: .number, symbols: ["ng/m³", "µg/m³", "mg/m³", "g/m³", "kg/m³"]),
+            unitScaleGroup(title: String(localized: "Parts"), displayUnit: .number, symbols: ["ppb", "ppm"])
         ]
 
         if detected == .number || hasUnit {
@@ -3628,44 +3628,44 @@ public enum PearchHAEntityIconCatalog {
 
     /// The picker's sections, in display order.
     public static let sections: [Section] = [
-        Section(title: "Climate", symbols: [
+        Section(title: String(localized: "Climate"), symbols: [
             "thermometer.medium", "thermometer.sun", "thermometer.snowflake", "humidity",
             "wind", "snowflake", "flame", "drop", "drop.degreesign", "sun.max", "moon", "cloud.rain"
         ]),
-        Section(title: "Energy & power", symbols: [
+        Section(title: String(localized: "Energy & power"), symbols: [
             "bolt", "bolt.fill", "bolt.circle", "bolt.slash", "battery.100", "battery.50",
             "battery.25", "powerplug", "poweroutlet.type.f", "gauge.with.dots.needle.67percent", "leaf", "ev.charger"
         ]),
-        Section(title: "Lights & switches", symbols: [
+        Section(title: String(localized: "Lights & switches"), symbols: [
             "lightbulb", "lightbulb.fill", "lightbulb.2", "lamp.desk", "lamp.floor",
             "lamp.ceiling", "light.recessed", "switch.2", "togglepower", "dial.low", "dial.high"
         ]),
-        Section(title: "Security & access", symbols: [
+        Section(title: String(localized: "Security & access"), symbols: [
             "lock", "lock.open", "lock.shield", "key", "shield", "shield.checkered",
             "eye", "video", "bell", "bell.badge", "exclamationmark.triangle", "hand.raised"
         ]),
-        Section(title: "Doors, windows & covers", symbols: [
+        Section(title: String(localized: "Doors, windows & covers"), symbols: [
             "door.left.hand.closed", "door.left.hand.open", "door.garage.closed", "door.garage.open",
             "window.vertical.closed", "window.vertical.open", "blinds.vertical.closed", "blinds.horizontal.closed",
             "curtains.closed", "curtains.open"
         ]),
-        Section(title: "Rooms & appliances", symbols: [
+        Section(title: String(localized: "Rooms & appliances"), symbols: [
             "sofa", "bed.double", "bathtub", "shower", "toilet", "refrigerator", "oven",
             "microwave", "dishwasher", "washer", "dryer", "stove", "sink", "chair.lounge"
         ]),
-        Section(title: "Media & network", symbols: [
+        Section(title: String(localized: "Media & network"), symbols: [
             "tv", "hifispeaker", "homepod", "music.note", "speaker.wave.2", "wifi",
             "wifi.router", "antenna.radiowaves.left.and.right", "network", "server.rack", "externaldrive", "printer"
         ]),
-        Section(title: "Motion & presence", symbols: [
+        Section(title: String(localized: "Motion & presence"), symbols: [
             "figure.walk", "figure.run", "person", "person.2", "person.3", "pawprint",
             "car", "bicycle", "location", "map", "house", "building.2"
         ]),
-        Section(title: "Measurements", symbols: [
+        Section(title: String(localized: "Measurements"), symbols: [
             "gauge.medium", "speedometer", "chart.line.uptrend.xyaxis", "chart.bar", "waveform.path.ecg",
             "timer", "clock", "calendar", "number", "percent", "ruler", "scalemass"
         ]),
-        Section(title: "General", symbols: [
+        Section(title: String(localized: "General"), symbols: [
             "sensor.tag.radiowaves.forward", "dot.radiowaves.left.and.right", "cpu", "memorychip",
             "fanblades", "sparkles", "star", "heart", "checkmark.circle", "xmark.circle", "questionmark.circle", "info.circle"
         ])

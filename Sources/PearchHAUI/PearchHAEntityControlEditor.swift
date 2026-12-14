@@ -265,9 +265,9 @@ struct PearchHAEntityControlInput: View {
         let usesSlider = field.prefersSlider && range.lowerBound < range.upperBound
         return HStack(spacing: isInline ? 4 : 6) {
             if coverMode?.showsButtons == true {
-                coverButton(.open, icon: "arrow.up.to.line", title: "Open")
-                coverButton(.stop, icon: "stop.fill", title: "Stop")
-                coverButton(.close, icon: "arrow.down.to.line", title: "Close")
+                coverButton(.open, icon: "arrow.up.to.line", title: String(localized: "Open"))
+                coverButton(.stop, icon: "stop.fill", title: String(localized: "Stop"))
+                coverButton(.close, icon: "arrow.down.to.line", title: String(localized: "Close"))
             }
             if coverMode == nil || (coverMode?.showsSlider == true && reportedNumber != nil) {
                 if usesSlider {

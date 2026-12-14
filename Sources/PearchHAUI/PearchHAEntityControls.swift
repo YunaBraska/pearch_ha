@@ -52,7 +52,7 @@ public struct PearchHAEntityControlField: Equatable, Sendable, Identifiable {
 
     /// The cover position editor uses the existing cover command path.
     static func coverPosition(_ control: PearchHACoverControl) -> Self {
-        Self(id: "position", title: "Position", input: .number(current: control.position.map(Double.init), range: 0...100, step: 1, unit: "%"),
+        Self(id: "position", title: String(localized: "Position"), input: .number(current: control.position.map(Double.init), range: 0...100, step: 1, unit: "%"),
              requiresConfirmation: false, action: control.actionSpec(command: .setPosition(control.position ?? 0)), parameter: "position")
     }
 

@@ -88,8 +88,9 @@ public enum LocalMacText: String, CaseIterable, Sendable {
     /// The direct-distribution packager embeds the same resources as Xcode.
     public static var resourceBundleURL: URL { resourceBundle.bundleURL }
 
-    private static let preferredLanguage = Bundle.preferredLocalizations(from: ["en", "de"], forPreferences: Locale.preferredLanguages).first ?? "en"
-    private static let translations: [String: [LocalMacText: String]] = Dictionary(uniqueKeysWithValues: ["en", "de"].map { language in
+    private static let languages = resourceBundle.localizations.filter { $0 != "Base" }
+    private static let preferredLanguage = Bundle.preferredLocalizations(from: languages, forPreferences: Locale.preferredLanguages).first ?? "en"
+    private static let translations: [String: [LocalMacText: String]] = Dictionary(uniqueKeysWithValues: languages.map { language in
         let bundle = resourceBundle.path(forResource: language, ofType: "lproj").flatMap(Bundle.init(path:)) ?? resourceBundle
         return (language, Dictionary(uniqueKeysWithValues: allCases.map {
             ($0, bundle.localizedString(forKey: $0.rawValue, value: nil, table: "LocalMac"))
@@ -98,6 +99,7 @@ public enum LocalMacText: String, CaseIterable, Sendable {
 
     public func localized(locale: Locale? = nil) -> String {
         let language = locale?.language.languageCode?.identifier ?? Self.preferredLanguage
-        return Self.translations[language]?[self] ?? Self.translations["en"]?[self] ?? rawValue
+        let code = language == "zh" ? "zh-Hans" : language
+        return Self.translations[code]?[self] ?? Self.translations["en"]?[self] ?? rawValue
     }
 }
