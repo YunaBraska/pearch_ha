@@ -161,6 +161,8 @@ final class PearchHAPackagingTests: XCTestCase {
         try FileManager.default.createDirectory(at: localized, withIntermediateDirectories: true)
         let strings = Data("\"thisMac\" = \"Dieser Mac\";".utf8)
         try strings.write(to: localized.appendingPathComponent("LocalMac.strings"))
+        let panel = Data("\"Settings\" = \"Einstellungen\";".utf8)
+        try panel.write(to: localized.appendingPathComponent("Localizable.strings"))
         try PropertyListSerialization.data(
             fromPropertyList: ["CFBundleDevelopmentRegion": "en"],
             format: .xml,
@@ -172,6 +174,10 @@ final class PearchHAPackagingTests: XCTestCase {
         _ = try PearchHAAppBundleBuilder().build(.init(executableURL: executable, outputURL: output,
                                                     manifest: PearchHAAppBundleManifest(), resourceBundleURLs: [bundle]))
         let copiedBundle = output.appendingPathComponent("Contents/Resources/PearchHA_PearchHACore.bundle")
+        XCTAssertEqual(
+            try Data(contentsOf: output.appendingPathComponent("Contents/Resources/de.lproj/Localizable.strings")),
+            panel
+        )
         XCTAssertEqual(
             try Data(contentsOf: copiedBundle.appendingPathComponent("Contents/Resources/de.lproj/LocalMac.strings")),
             strings

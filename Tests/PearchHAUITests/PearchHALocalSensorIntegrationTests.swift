@@ -112,6 +112,9 @@ final class PearchHALocalSensorIntegrationTests: XCTestCase {
         let en = Locale(identifier: "en_US")
         XCTAssertEqual(LocalMacText.thisMac.localized(locale: de), "Dieser Mac")
         XCTAssertEqual(LocalMacText.thisMac.localized(locale: en), "This Mac")
+        XCTAssertEqual(LocalMacText.thisMac.localized(locale: Locale(identifier: "sv_SE")), "Den här datorn")
+        XCTAssertEqual(LocalMacText.thisMac.localized(locale: Locale(identifier: "zh_CN")), "这台 Mac")
+        XCTAssertEqual(LocalMacText.thisMac.localized(locale: Locale(identifier: "zz")), "This Mac")
         let sensor = LocalMacSensor.thermalState
         let entity = sensor.entity(state: "nominal")
         XCTAssertEqual(EntityValueFormatter(locale: de).format(entity).text, "Normal")
@@ -132,7 +135,7 @@ final class PearchHALocalSensorIntegrationTests: XCTestCase {
         XCTAssertEqual(EntityValueFormatter(locale: de).format(charging).text, "Wird geladen")
         XCTAssertEqual(EntityValueFormatter(locale: en).format(charging).text, "Charging")
         XCTAssertEqual(EntityValueFormatter(locale: de).format(LocalMacSensor.cpuUsage.entity(state: "unavailable")).text, "Nicht verfügbar")
-        XCTAssertEqual(EntityValueFormatter(locale: Locale(identifier: "fr_FR")).format(charging).text, "Charging")
+        XCTAssertEqual(EntityValueFormatter(locale: Locale(identifier: "fr_FR")).format(charging).text, "En charge")
     }
 
     func testNewerLocalSampleWinsWhenNotificationsOverlapPeriodicSampling() async {

@@ -1196,36 +1196,36 @@ public final class PearchHAApplication: NSObject, NSApplicationDelegate {
         let appMenu = NSMenu(title: "PearchHA")
         appItem.submenu = appMenu
         mainMenu.addItem(appItem)
-        appMenu.addItem(withTitle: "About PearchHA", action: #selector(showAbout(_:)), keyEquivalent: "")
-        appMenu.addItem(withTitle: "Settings…", action: #selector(showSettings(_:)), keyEquivalent: ",")
-        appMenu.addItem(withTitle: "Import Settings…", action: #selector(chooseSettingsImport(_:)), keyEquivalent: "")
+        appMenu.addItem(withTitle: String(localized: "About PearchHA"), action: #selector(showAbout(_:)), keyEquivalent: "")
+        appMenu.addItem(withTitle: String(localized: "Settings…"), action: #selector(showSettings(_:)), keyEquivalent: ",")
+        appMenu.addItem(withTitle: String(localized: "Import Settings…"), action: #selector(chooseSettingsImport(_:)), keyEquivalent: "")
         appMenu.addItem(.separator())
-        appMenu.addItem(withTitle: "Hide PearchHA", action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
+        appMenu.addItem(withTitle: String(localized: "Hide PearchHA"), action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
         appMenu.addItem(.separator())
-        appMenu.addItem(withTitle: "Quit PearchHA", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        appMenu.addItem(withTitle: String(localized: "Quit PearchHA"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         let editItem = NSMenuItem()
         mainMenu.addItem(editItem)
-        let editMenu = NSMenu(title: "Edit")
+        let editMenu = NSMenu(title: String(localized: "Edit"))
         editItem.submenu = editMenu
-        editMenu.addItem(withTitle: "Undo", action: Selector(("undo:")), keyEquivalent: "z")
-        let redoItem = NSMenuItem(title: "Redo", action: Selector(("redo:")), keyEquivalent: "Z")
+        editMenu.addItem(withTitle: String(localized: "Undo"), action: Selector(("undo:")), keyEquivalent: "z")
+        let redoItem = NSMenuItem(title: String(localized: "Redo"), action: Selector(("redo:")), keyEquivalent: "Z")
         editMenu.addItem(redoItem)
         editMenu.addItem(.separator())
-        editMenu.addItem(withTitle: "Cut", action: #selector(NSText.cut(_:)), keyEquivalent: "x")
-        editMenu.addItem(withTitle: "Copy", action: #selector(NSText.copy(_:)), keyEquivalent: "c")
-        editMenu.addItem(withTitle: "Paste", action: #selector(NSText.paste(_:)), keyEquivalent: "v")
-        editMenu.addItem(withTitle: "Select All", action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
+        editMenu.addItem(withTitle: String(localized: "Cut"), action: #selector(NSText.cut(_:)), keyEquivalent: "x")
+        editMenu.addItem(withTitle: String(localized: "Copy"), action: #selector(NSText.copy(_:)), keyEquivalent: "c")
+        editMenu.addItem(withTitle: String(localized: "Paste"), action: #selector(NSText.paste(_:)), keyEquivalent: "v")
+        editMenu.addItem(withTitle: String(localized: "Select All"), action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
         let windowItem = NSMenuItem()
-        let windowMenu = NSMenu(title: "Window")
+        let windowMenu = NSMenu(title: String(localized: "Window"))
         windowItem.submenu = windowMenu
         mainMenu.addItem(windowItem)
-        windowMenu.addItem(withTitle: "Close", action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
-        windowMenu.addItem(withTitle: "Minimize", action: #selector(NSWindow.performMiniaturize(_:)), keyEquivalent: "m")
+        windowMenu.addItem(withTitle: String(localized: "Close"), action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
+        windowMenu.addItem(withTitle: String(localized: "Minimize"), action: #selector(NSWindow.performMiniaturize(_:)), keyEquivalent: "m")
         let helpItem = NSMenuItem()
-        let helpMenu = NSMenu(title: "Help")
+        let helpMenu = NSMenu(title: String(localized: "Help"))
         helpItem.submenu = helpMenu
         mainMenu.addItem(helpItem)
-        helpMenu.addItem(withTitle: "PearchHA Help", action: #selector(showHelp(_:)), keyEquivalent: "?")
+        helpMenu.addItem(withTitle: String(localized: "PearchHA Help"), action: #selector(showHelp(_:)), keyEquivalent: "?")
         return mainMenu
     }
 
@@ -1233,8 +1233,8 @@ public final class PearchHAApplication: NSObject, NSApplicationDelegate {
     @objc private func showAbout(_ sender: Any?) { openSettingsWindow(initialTab: .about) }
     @objc private func chooseSettingsImport(_ sender: Any?) {
         let picker = NSOpenPanel()
-        picker.title = "Import PearchHA Settings"
-        picker.message = "Choose an existing PearchHA config.json. The original file will remain unchanged."
+        picker.title = String(localized: "Import PearchHA Settings")
+        picker.message = String(localized: "Choose an existing PearchHA config.json. The original file will remain unchanged.")
         picker.allowedContentTypes = [.json]
         picker.canChooseDirectories = false
         picker.allowsMultipleSelection = false
@@ -1247,26 +1247,28 @@ public final class PearchHAApplication: NSObject, NSApplicationDelegate {
             importedConfiguration = try configStore.readImport(from: url)
         } catch {
             let failure = NSAlert()
-            failure.messageText = "Settings could not be imported"
+            failure.messageText = String(localized: "Settings could not be imported")
             failure.informativeText = String(describing: error)
             failure.runModal()
             return
         }
         let profile = importedConfiguration.connectionProfile
-        let addresses = profile?.addresses.map(\.urlString).joined(separator: "\n") ?? "No saved Home Assistant address"
-        let trustPolicy = profile?.allowsSelfSignedCertificates == true ? "Self-signed certificates: allowed" : "Self-signed certificates: strict validation"
+        let addresses = profile?.addresses.map(\.urlString).joined(separator: "\n") ?? String(localized: "No saved Home Assistant address")
+        let trustPolicy = profile?.allowsSelfSignedCertificates == true
+            ? String(localized: "Self-signed certificates: allowed")
+            : String(localized: "Self-signed certificates: strict validation")
         let confirmation = NSAlert()
-        confirmation.messageText = "Replace settings and quit PearchHA?"
-        confirmation.informativeText = "Home Assistant addresses:\n\(addresses)\n\(trustPolicy)\n\nReopen PearchHA to use the imported settings. Passwords and tokens are not copied. An existing saved sign-in may be used for these addresses on reopen."
-        confirmation.addButton(withTitle: "Import and Quit")
-        confirmation.addButton(withTitle: "Cancel")
+        confirmation.messageText = String(localized: "Replace settings and quit PearchHA?")
+        confirmation.informativeText = String(localized: "Home Assistant addresses:\n\(addresses)\n\(trustPolicy)\n\nReopen PearchHA to use the imported settings. Passwords and tokens are not copied. An existing saved sign-in may be used for these addresses on reopen.")
+        confirmation.addButton(withTitle: String(localized: "Import and Quit"))
+        confirmation.addButton(withTitle: String(localized: "Cancel"))
         guard confirmation.runModal() == .alertFirstButtonReturn else { return }
         switch importSettings(importedConfiguration) {
         case .saved:
             NSApp.terminate(sender)
         case let .failed(message):
             let failure = NSAlert()
-            failure.messageText = "Settings could not be imported"
+            failure.messageText = String(localized: "Settings could not be imported")
             failure.informativeText = message
             failure.runModal()
         }
@@ -2136,7 +2138,7 @@ public final class PearchHAApplication: NSObject, NSApplicationDelegate {
             backing: .buffered,
             defer: true
         )
-        window.title = "PearchHA Settings"
+        window.title = String(localized: "PearchHA Settings")
         window.isReleasedWhenClosed = false
         window.contentMinSize = AppShellLayout.settingsMinContentSize
         // Host the SwiftUI tree through a hosting controller (not a bare
@@ -2543,8 +2545,9 @@ public final class PearchHAApplication: NSObject, NSApplicationDelegate {
             button.imagePosition = .noImage
             button.title = ""
             button.attributedTitle = NSAttributedString(string: "")
-            button.toolTip = "PearchHA is starting"
-            button.setAccessibilityLabel("PearchHA is starting")
+            let starting = String(localized: "PearchHA is starting")
+            button.toolTip = starting
+            button.setAccessibilityLabel(starting)
             positionLoadingIndicator(indicator, in: button)
             indicator.startAnimation(nil)
             return

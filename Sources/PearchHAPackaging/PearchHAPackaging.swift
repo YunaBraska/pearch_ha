@@ -556,11 +556,20 @@ public struct PearchHAAppBundleBuilder {
             try fileManager.copyItem(at: bundleURL, to: copiedBundleURL)
             let copiedContentsURL = copiedBundleURL.appendingPathComponent("Contents", isDirectory: true)
             let copiedInfoURL = copiedContentsURL.appendingPathComponent("Info.plist", isDirectory: false)
-            guard !fileManager.fileExists(atPath: copiedInfoURL.path) else {
-                continue
-            }
-
             let copiedResourcesURL = copiedContentsURL.appendingPathComponent("Resources", isDirectory: true)
+            let structured = fileManager.fileExists(atPath: copiedInfoURL.path)
+            // SwiftUI resolves its default table in the app, not the SwiftPM bundle.
+            let source = structured ? copiedResourcesURL : copiedBundleURL
+            for locale in try fileManager.contentsOfDirectory(at: source, includingPropertiesForKeys: nil)
+                where locale.pathExtension == "lproj" {
+                let table = locale.appendingPathComponent("Localizable.strings")
+                guard fileManager.fileExists(atPath: table.path) else { continue }
+                let destination = resourcesURL.appendingPathComponent(locale.lastPathComponent, isDirectory: true)
+                try fileManager.createDirectory(at: destination, withIntermediateDirectories: true)
+                try fileManager.moveItem(at: table, to: destination.appendingPathComponent(table.lastPathComponent))
+            }
+            if structured { continue }
+
             try fileManager.createDirectory(at: copiedResourcesURL, withIntermediateDirectories: true)
             let legacyInfoURL = copiedBundleURL.appendingPathComponent("Info.plist", isDirectory: false)
             var propertyList: [String: Any] = [:]
