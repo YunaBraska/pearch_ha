@@ -92,14 +92,15 @@ public enum LocalMacText: String, CaseIterable, Sendable {
     private static let preferredLanguage = Bundle.preferredLocalizations(from: languages, forPreferences: Locale.preferredLanguages).first ?? "en"
     private static let translations: [String: [LocalMacText: String]] = Dictionary(uniqueKeysWithValues: languages.map { language in
         let bundle = resourceBundle.path(forResource: language, ofType: "lproj").flatMap(Bundle.init(path:)) ?? resourceBundle
-        return (language, Dictionary(uniqueKeysWithValues: allCases.map {
+        // SwiftPM and Xcode differ in the casing of script subtags (zh-hans vs zh-Hans).
+        return (language.lowercased(), Dictionary(uniqueKeysWithValues: allCases.map {
             ($0, bundle.localizedString(forKey: $0.rawValue, value: nil, table: "LocalMac"))
         }))
     })
 
     public func localized(locale: Locale? = nil) -> String {
         let language = locale?.language.languageCode?.identifier ?? Self.preferredLanguage
-        let code = language == "zh" ? "zh-Hans" : language
+        let code = language == "zh" ? "zh-hans" : language.lowercased()
         return Self.translations[code]?[self] ?? Self.translations["en"]?[self] ?? rawValue
     }
 }
