@@ -1128,6 +1128,24 @@ final class PearchHAPackagingTests: XCTestCase {
         )
     }
 
+    func testReviewedPanelCapturesUseTheSameLogicalSizeAtBothPixelDensities() throws {
+        let docs = URL(fileURLWithPath: FileManager.default.currentDirectoryPath).appendingPathComponent("docs")
+        for (file, scale) in [("release-review-baseline@1x.json", 1), ("release-review-baseline.json", 2)] {
+            let data = try Data(contentsOf: docs.appendingPathComponent(file))
+            let report = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
+            let variants = try XCTUnwrap(report["variants"] as? [[String: Any]])
+            let names = variants.compactMap { $0["name"] as? String }
+            XCTAssertEqual(Set(names + ["review-contact-sheet.png"]), Set(PearchHAReleaseEvidenceScreenshots.requiredNames))
+            for entry in variants {
+                let name = try XCTUnwrap(entry["name"] as? String)
+                let settings = name.hasPrefix("settings-")
+                XCTAssertEqual(entry["pixelsWide"] as? Int, (settings ? 1120 : 384) * scale, name)
+                XCTAssertEqual(entry["pixelsHigh"] as? Int, (settings ? 720 : 468) * scale, name)
+                XCTAssertFalse(try XCTUnwrap(entry["sampledHashHex"] as? String).isEmpty)
+            }
+        }
+    }
+
     func testReleaseGuideListsCanonicalRequiredScreenshotNames() throws {
         let rootURL = URL(fileURLWithPath: FileManager.default.currentDirectoryPath, isDirectory: true)
         let packageURL = rootURL.appendingPathComponent("scripts/package.sh", isDirectory: false)
