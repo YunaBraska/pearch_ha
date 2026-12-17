@@ -1178,7 +1178,7 @@ public struct PearchHAReleasePreflightChecker {
 
         let result = try commandRunner.run(
             executableURL: securityURL,
-            arguments: ["find-identity", "-p", "codesigning", "-v"]
+            arguments: ["find-identity", "-p", "codesigning", "-v"] + signingKeychain
         )
         guard result.status == 0 else {
             issues.append(.signingIdentityCheckFailed(status: result.status))
@@ -1214,7 +1214,7 @@ public struct PearchHAReleasePreflightChecker {
                 "--output-format",
                 "json",
                 "--no-progress"
-            ]
+            ] + signingKeychainOptions
         )
         guard result.status == 0 else {
             issues.append(.notaryProfileCheckFailed(status: result.status))
@@ -1252,6 +1252,15 @@ public enum PearchHAReleasePreflightGuidance {
         swift run pearchha-package-app --executable .build/release/PearchHA --output .build/PearchHA.app --callback-scheme pearchha --replace --verify-launch-services --sign-identity "\#(exampleSigningIdentity)" --verify-signature --package-dmg --verify-dmg --verify-dmg-contents --notary-profile \#(exampleNotaryProfile) --release-manifest .build/pearchha-release-manifest.json --snapshot-dir .build/pearchha-snapshots/current
         """#
     }
+}
+
+private var signingKeychain: [String] {
+    guard let path = ProcessInfo.processInfo.environment["MACOS_SIGNING_KEYCHAIN"], !path.isEmpty else { return [] }
+    return [path]
+}
+
+private var signingKeychainOptions: [String] {
+    signingKeychain.flatMap { ["--keychain", $0] }
 }
 
 public protocol PearchHACommandRunning: Sendable {
@@ -2462,6 +2471,9 @@ public struct PearchHACodeSigner {
         if let entitlementsURL {
             arguments.append(contentsOf: ["--entitlements", entitlementsURL.path])
         }
+        if identity != "-" {
+            arguments.append(contentsOf: signingKeychainOptions)
+        }
         arguments.append(contentsOf: ["--sign", identity, appURL.path])
 
         let result = try commandRunner.run(executableURL: codesignURL, arguments: arguments)
@@ -2662,6 +2674,7 @@ public struct PearchHANotarySubmitter {
             "--output-format",
             "json"
         ]
+        submitArguments += signingKeychainOptions
         if configuration.waitForCompletion {
             submitArguments.append("--wait")
             if let timeout = configuration.timeout?.trimmingCharacters(in: .whitespacesAndNewlines),
@@ -2737,9 +2750,8 @@ public struct PearchHANotarySubmitter {
                 identifier,
                 "--keychain-profile",
                 keychainProfile,
-                "--no-progress",
-                logURL.path
-            ]
+                "--no-progress"
+            ] + signingKeychainOptions + [logURL.path]
         ) else {
             return submissionOutput
         }
