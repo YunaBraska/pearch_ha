@@ -481,6 +481,8 @@ final class PearchHAPackagingTests: XCTestCase {
         let snapshot = try String(contentsOf: snapshotURL, encoding: .utf8)
 
         XCTAssertTrue(pullRequest.contains("pull_request:"))
+        XCTAssertTrue(pullRequest.contains("ready_for_review"))
+        XCTAssertTrue(pullRequest.contains("github.event.pull_request.draft != true"))
         XCTAssertTrue(pullRequest.contains("wc_swift_build_common.yml@"))
         XCTAssertTrue(pullRequest.contains("ref: ${{ github.event.pull_request.head.sha || github.sha }}"))
         XCTAssertFalse(pullRequest.contains("secrets: inherit"))
