@@ -946,6 +946,8 @@ final class PearchHAPackagingTests: XCTestCase {
             fileManager: .default,
             xcodeSelectURL: xcodeSelectURL,
             xcrunURL: xcrunURL,
+            applicationSearchRoots: [],
+            environment: [:],
             commandRunner: runner
         ).check(configuration)
 
@@ -1090,6 +1092,8 @@ final class PearchHAPackagingTests: XCTestCase {
             fileManager: .default,
             xcodeSelectURL: xcodeSelectURL,
             xcrunURL: xcrunURL,
+            applicationSearchRoots: [],
+            environment: [:],
             commandRunner: runner
         ).check(
             PearchHAXcodePreflightConfiguration(
