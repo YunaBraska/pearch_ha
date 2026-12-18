@@ -15,6 +15,7 @@ oauth_environment=$(mktemp "${TMPDIR:-/tmp}/pearchha-oauth.XXXXXX")
 : "${APP_STORE_BUNDLE_ID:?}"
 : "${APP_STORE_TEAM_ID:?}"
 : "${MACOS_APP_STORE_APPLICATION_IDENTITY:?}"
+: "${MACOS_SIGNING_KEYCHAIN:?Missing Store signing keychain}"
 : "${MACOS_APP_STORE_PROFILE_PATH:?}"
 
 cleanup() {
@@ -64,7 +65,7 @@ cp "${workspace_dir}/Xcode/PearchHA/PearchHA-AppStore.entitlements" "${entitleme
 /usr/libexec/PlistBuddy -c "Add :com.apple.developer.team-identifier string ${APP_STORE_TEAM_ID}" "${entitlements}"
 /usr/libexec/PlistBuddy -c 'Add :keychain-access-groups array' "${entitlements}"
 /usr/libexec/PlistBuddy -c "Add :keychain-access-groups:0 string ${APP_STORE_TEAM_ID}.${APP_STORE_BUNDLE_ID}" "${entitlements}"
-codesign --force --deep --entitlements "${entitlements}" --options runtime --timestamp --sign "${MACOS_APP_STORE_APPLICATION_IDENTITY}" "${app_dir}"
+codesign --force --keychain "$MACOS_SIGNING_KEYCHAIN" --deep --entitlements "${entitlements}" --options runtime --timestamp --sign "${MACOS_APP_STORE_APPLICATION_IDENTITY}" "${app_dir}"
 codesign --verify --deep --strict --verbose=2 "${app_dir}"
 if strings "${app_dir}/Contents/MacOS/PearchHA" | grep -q 'Sparkle'; then
   echo 'App Store build must not contain Sparkle.' >&2

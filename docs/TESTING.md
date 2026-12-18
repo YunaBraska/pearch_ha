@@ -95,7 +95,10 @@ and PearchHA crash reports accompany the test results. No signing secrets are us
 Snapshots and a contact sheet are written under `.build/pearchha-snapshots/current`.
 Panel and history captures use the production 384×468 view. Settings captures
 include the sidebar and inspector at the production 1120×720 window size.
-The comparison baseline is [release-review-baseline.json](release-review-baseline.json).
+The smoke test chooses the [1x](release-review-baseline@1x.json) or
+[2x](release-review-baseline.json) reference using the rendered bitmap's pixels
+per point. Both represent the same logical sizes. An explicit `--review-baseline`
+path overrides this choice. Keep the two references separate when reviewing a change.
 A different macOS version can skip the pixel comparison. Render success then needs
 separate visual review. Use `--update-review-baseline` only for an intentional,
 reviewed appearance change.

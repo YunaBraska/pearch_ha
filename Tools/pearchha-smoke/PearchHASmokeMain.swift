@@ -3672,10 +3672,21 @@ struct PearchHASmoke {
             contactSheet: contactSheetEntry,
             renderEnvironment: SmokePanelReviewBaseline.currentRenderEnvironment()
         )
+        // AppKit renders in backing pixels. Use the actual capture, not the current monitor.
+        guard let bitmap = captures.first?.bitmap, bitmap.size.width > 0 else {
+            throw SmokeFailure("Missing panel capture")
+        }
+        let scale = CGFloat(bitmap.pixelsWide) / bitmap.size.width
+        guard scale == 1 || scale == 2 else {
+            throw SmokeFailure("Unsupported panel capture scale: \(scale)")
+        }
+        let baselineURL = options.reviewBaselineURL ?? URL(fileURLWithPath:
+            scale == 1 ? "docs/release-review-baseline@1x.json" : "docs/release-review-baseline.json"
+        )
+        let storedBaseline = options.updatesReviewBaseline
+            ? reviewBaseline
+            : try loadPanelReviewBaseline(from: baselineURL)
         if let exportDirectory {
-            let storedBaseline = options.updatesReviewBaseline
-                ? reviewBaseline
-                : try loadPanelReviewBaseline(from: options.reviewBaselineURL)
             try writePanelReviewBaseline(
                 reviewBaseline,
                 to: exportDirectory.appendingPathComponent("review-baseline-current.json", isDirectory: false)
@@ -3701,13 +3712,12 @@ struct PearchHASmoke {
             )
         }
         if options.updatesReviewBaseline {
-            try writePanelReviewBaseline(reviewBaseline, to: options.reviewBaselineURL)
+            try writePanelReviewBaseline(reviewBaseline, to: baselineURL)
             try expect(
-                FileManager.default.fileExists(atPath: options.reviewBaselineURL.path),
+                FileManager.default.fileExists(atPath: baselineURL.path),
                 "panel review baseline is written"
             )
         } else {
-            let storedBaseline = try loadPanelReviewBaseline(from: options.reviewBaselineURL)
             // Pixel hashes only match on the OS/arch that recorded them; on any
             // other environment the per-variant structural checks above remain
             // the gate and the pixel comparison is skipped with a notice.
@@ -3719,7 +3729,7 @@ struct PearchHASmoke {
                     reviewBaselineMismatchMessage(
                         expected: comparableStoredBaseline,
                         actual: comparableReviewBaseline,
-                        baselineURL: options.reviewBaselineURL
+                        baselineURL: baselineURL
                     )
                 )
             } else {
@@ -5854,7 +5864,7 @@ private struct SmokeOptions {
 
     Options:
       --review-baseline PATH        Review-baseline manifest to compare against.
-                                    Default: docs/release-review-baseline.json
+                                    Default: the matching 1x or 2x manifest in docs/
       --repeat COUNT               Run the full smoke suite COUNT times as fresh invocations.
                                    Default: 1
       --update-review-baseline      Refresh the review-baseline manifest intentionally.
@@ -5864,14 +5874,13 @@ private struct SmokeOptions {
       PEARCHHA_SMOKE_SNAPSHOT_DIR    Export screenshots under <dir>/current during the run.
     """
 
-    let reviewBaselineURL: URL
+    let reviewBaselineURL: URL?
     let repeatCount: Int
     let updatesReviewBaseline: Bool
     let showsHelp: Bool
 
     init(arguments: [String]) throws {
-        let rootDirectory = URL(fileURLWithPath: FileManager.default.currentDirectoryPath, isDirectory: true)
-        var reviewBaselineURL = rootDirectory.appendingPathComponent("docs/release-review-baseline.json", isDirectory: false)
+        var reviewBaselineURL: URL?
         var repeatCount = 1
         let updatesReviewBaseline: Bool
         let showsHelp: Bool
@@ -5954,6 +5963,9 @@ private func reviewBaselineMismatchMessage(
         return "panel review baseline variant list drifted; update \(baselineURL.path) if intentional"
     }
     for (expectedEntry, actualEntry) in zip(expected.variants, actual.variants) where expectedEntry != actualEntry {
+        if expectedEntry.pixelsWide != actualEntry.pixelsWide || expectedEntry.pixelsHigh != actualEntry.pixelsHigh {
+            return "panel size changed for \(actualEntry.name): expected \(expectedEntry.pixelsWide)x\(expectedEntry.pixelsHigh), got \(actualEntry.pixelsWide)x\(actualEntry.pixelsHigh)"
+        }
         return "panel review baseline drifted for \(actualEntry.name): expected \(expectedEntry.sampledHashHex), got \(actualEntry.sampledHashHex); update \(baselineURL.path) if intentional"
     }
     if expected.contactSheet != actual.contactSheet {

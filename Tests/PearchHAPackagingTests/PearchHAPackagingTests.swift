@@ -481,6 +481,8 @@ final class PearchHAPackagingTests: XCTestCase {
         let snapshot = try String(contentsOf: snapshotURL, encoding: .utf8)
 
         XCTAssertTrue(pullRequest.contains("pull_request:"))
+        XCTAssertTrue(pullRequest.contains("ready_for_review"))
+        XCTAssertTrue(pullRequest.contains("github.event.pull_request.draft != true"))
         XCTAssertTrue(pullRequest.contains("wc_swift_build_common.yml@"))
         XCTAssertTrue(pullRequest.contains("ref: ${{ github.event.pull_request.head.sha || github.sha }}"))
         XCTAssertFalse(pullRequest.contains("secrets: inherit"))
@@ -946,6 +948,8 @@ final class PearchHAPackagingTests: XCTestCase {
             fileManager: .default,
             xcodeSelectURL: xcodeSelectURL,
             xcrunURL: xcrunURL,
+            applicationSearchRoots: [],
+            environment: [:],
             commandRunner: runner
         ).check(configuration)
 
@@ -1090,6 +1094,8 @@ final class PearchHAPackagingTests: XCTestCase {
             fileManager: .default,
             xcodeSelectURL: xcodeSelectURL,
             xcrunURL: xcrunURL,
+            applicationSearchRoots: [],
+            environment: [:],
             commandRunner: runner
         ).check(
             PearchHAXcodePreflightConfiguration(
@@ -1120,6 +1126,24 @@ final class PearchHAPackagingTests: XCTestCase {
             Set(variantNames + [contactSheetName].compactMap { $0 }),
             Set(PearchHAReleaseEvidenceScreenshots.requiredNames)
         )
+    }
+
+    func testReviewedPanelCapturesUseTheSameLogicalSizeAtBothPixelDensities() throws {
+        let docs = URL(fileURLWithPath: FileManager.default.currentDirectoryPath).appendingPathComponent("docs")
+        for (file, scale) in [("release-review-baseline@1x.json", 1), ("release-review-baseline.json", 2)] {
+            let data = try Data(contentsOf: docs.appendingPathComponent(file))
+            let report = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
+            let variants = try XCTUnwrap(report["variants"] as? [[String: Any]])
+            let names = variants.compactMap { $0["name"] as? String }
+            XCTAssertEqual(Set(names + ["review-contact-sheet.png"]), Set(PearchHAReleaseEvidenceScreenshots.requiredNames))
+            for entry in variants {
+                let name = try XCTUnwrap(entry["name"] as? String)
+                let settings = name.hasPrefix("settings-")
+                XCTAssertEqual(entry["pixelsWide"] as? Int, (settings ? 1120 : 384) * scale, name)
+                XCTAssertEqual(entry["pixelsHigh"] as? Int, (settings ? 720 : 468) * scale, name)
+                XCTAssertFalse(try XCTUnwrap(entry["sampledHashHex"] as? String).isEmpty)
+            }
+        }
     }
 
     func testReleaseGuideListsCanonicalRequiredScreenshotNames() throws {
