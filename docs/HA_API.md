@@ -36,7 +36,7 @@ Finder launches do not require a shell environment. Explicit process values or
 `PEARCHHA_ENV_FILE` retain the development override. Only unbundled development
 runs fall back to a relative `.env.local` file.
 
-Release bundles read both public values from `docs/Page/_config.yml`, the same
+Release bundles read both public values from `docs/Page/_data/oauth.yml`, the same
 versioned source that publishes the application website declaration. Only those
 two fields are embedded. Tokens and other env-file contents are never bundled.
 The direct and Store packaging scripts use the same package tool and source.
@@ -57,7 +57,7 @@ For native callback schemes such as `pearchha://auth`, the application website m
 <link rel="redirect_uri" href="pearchha://auth">
 ```
 
-Run `sh scripts/write-oauth-environment.sh docs/Page/_config.yml <temporary-env-file>` followed by `swift run hamirror oauth-check --env <temporary-env-file>` before real browser sign-in. The check reads only `PEARCHHA_OAUTH_CLIENT_ID` and `PEARCHHA_OAUTH_REDIRECT_URI`, verifies the public client website declaration, reports redacted setup guidance when OAuth config is incomplete, and does not send the Home Assistant token, user, or password.
+Run `sh scripts/write-oauth-environment.sh docs/Page/_data/oauth.yml <temporary-env-file>` followed by `swift run hamirror oauth-check --env <temporary-env-file>` before real browser sign-in. The check reads only `PEARCHHA_OAUTH_CLIENT_ID` and `PEARCHHA_OAUTH_REDIRECT_URI`, verifies the public client website declaration, reports redacted setup guidance when OAuth config is incomplete, and does not send the Home Assistant token, user, or password.
 The product Pages layout publishes this declaration from the same configuration. For another static host, run `swift run pearchha-package-app --write-oauth-site .build/pearchha-oauth-site/index.html --oauth-env <temporary-env-file>`, then `swift run pearchha-package-app --verify-oauth-site .build/pearchha-oauth-site/index.html --oauth-env <temporary-env-file>` before deployment. After publishing, run `swift run pearchha-package-app --verify-published-oauth-site --oauth-env <temporary-env-file>` to fetch the live client website URL and verify the deployed HTML declaration without sending Home Assistant secrets.
 For releasable builds, include `--oauth-site .build/pearchha-oauth-site/index.html` when writing the release manifest so the retained release evidence can re-verify the exact OAuth declaration page that was meant to be deployed.
 

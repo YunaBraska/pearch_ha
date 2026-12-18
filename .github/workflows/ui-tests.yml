@@ -1,19 +1,16 @@
 name: 🧪 CI · Native UI
 
 on:
-  pull_request:
-    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
-    # The app package also reads the OAuth settings from the site configuration.
-    paths: &app_changes
+  workflow_call:
+  push:
+    branches: [main]
+    paths:
       - '**'
       - '!README.md'
       - '!docs/Page/**'
       - '!docs/app-store/**'
       - '!.github/workflows/product-pages.yml'
-      - docs/Page/_config.yml
-  push:
-    branches: [main]
-    paths: *app_changes
+      - docs/Page/_data/oauth.yml
   workflow_dispatch:
     inputs:
       release_tag:
@@ -31,7 +28,6 @@ concurrency:
 
 jobs:
   native-ui:
-    if: github.event.pull_request.draft != true
     name: XCUITest (${{ matrix.os }})
     strategy:
       fail-fast: false
@@ -74,7 +70,7 @@ jobs:
 
       - id: date
         if: matrix.os == 'macos-26' && inputs.release_tag == ''
-        uses: YunaBraska/YunaBraska/.github/actions/app-version@4ab666f0e6e6444a2eacd9351ccdc1afa24f6eeb
+        uses: YunaBraska/YunaBraska/.github/actions/app-version@e61db0913db7a3054a7e32a979e142d43e593afb
 
       - name: Package the native SwiftPM app without release credentials
         if: matrix.os == 'macos-26' && inputs.release_tag == ''

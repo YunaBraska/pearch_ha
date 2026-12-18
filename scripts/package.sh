@@ -19,7 +19,7 @@ cleanup() {
 }
 trap cleanup 0 HUP INT TERM
 
-sh scripts/write-oauth-environment.sh docs/Page/_config.yml "${oauth_environment}"
+sh scripts/write-oauth-environment.sh docs/Page/_data/oauth.yml "${oauth_environment}"
 
 if [ -n "${update_public_key}" ] || [ -n "${update_private_key}" ]; then
   test -n "${update_public_key}"
