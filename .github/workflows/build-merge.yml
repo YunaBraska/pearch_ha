@@ -15,22 +15,19 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
 
 concurrency:
-  group: pearchha-merge-${{ github.sha }}
-  cancel-in-progress: false
+  group: app-delivery
+  queue: max
 
 jobs:
   snapshot:
-    uses: YunaBraska/YunaBraska/.github/workflows/wc_swift_snapshot.yml@2962de4ffc9976f6ed2681a8dd056090b2886645
+    uses: YunaBraska/YunaBraska/.github/workflows/wc_swift_release.yml@c8f909cc0d89594f240a8e05208490d5417f9e70
     with:
-      ref: ${{ github.sha }}
-
-  testflight:
-    needs: snapshot
-    uses: YunaBraska/YunaBraska/.github/workflows/wc_apple_testflight.yml@2962de4ffc9976f6ed2681a8dd056090b2886645
-    with:
-      app_name: PearchHA
-      bundle_id: berlin.yuna.pearchha
+      mode: snapshot
+      app_store_app_name: PearchHA
+      app_store_bundle_id: berlin.yuna.pearchha
+      macos_update_public_key: ${{ vars.MACOS_UPDATE_PUBLIC_KEY }}
     secrets: inherit
