@@ -15,6 +15,16 @@ final class PearchHACoverageCheckTests: XCTestCase {
         XCTAssertTrue(result.errorText.contains("branch coverage for Sources/PearchHACore"))
     }
 
+    func testLowCoverageWarnsWithoutFailingVerification() throws {
+        let result = try runCoverageCheck(
+            coverageJSON: #"{"data":[{"files":[{"filename":"Sources/PearchHACore/App.swift","summary":{"lines":{"count":10,"covered":8}}}]}]}"#,
+            arguments: ["--line-target", "PearchHACore=95"]
+        )
+        XCTAssertEqual(result.exitCode, 0)
+        XCTAssertTrue(result.errorText.contains("::warning"))
+        XCTAssertTrue(result.errorText.contains("80.00%"))
+    }
+
     func testBranchTargetAggregatesAvailableBranchMetrics() throws {
         let result = try runCoverageCheck(
             coverageJSON: """

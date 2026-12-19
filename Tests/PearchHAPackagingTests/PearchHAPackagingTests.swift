@@ -3350,6 +3350,8 @@ final class PearchHAPackagingTests: XCTestCase {
         let sourceRoot = URL(fileURLWithPath: FileManager.default.currentDirectoryPath, isDirectory: true)
         let scriptsDirectory = directory.appendingPathComponent("scripts", isDirectory: true)
         let pageDirectory = directory.appendingPathComponent("docs/Page", isDirectory: true)
+        let dataDirectory = pageDirectory.appendingPathComponent("_data", isDirectory: true)
+        try FileManager.default.createDirectory(at: dataDirectory, withIntermediateDirectories: true)
         let layoutDirectory = pageDirectory.appendingPathComponent("_layouts", isDirectory: true)
         try FileManager.default.createDirectory(at: scriptsDirectory, withIntermediateDirectories: true)
         try FileManager.default.createDirectory(at: layoutDirectory, withIntermediateDirectories: true)
@@ -3361,13 +3363,13 @@ final class PearchHAPackagingTests: XCTestCase {
         oauth_client_id: https://example.invalid/pearchha/
         oauth_redirect_uri: pearchha://auth
         """.write(
-            to: pageDirectory.appendingPathComponent("_config.yml", isDirectory: false),
+            to: dataDirectory.appendingPathComponent("oauth.yml", isDirectory: false),
             atomically: true,
             encoding: .utf8
         )
         try """
-        {{ site.oauth_client_id }}
-        {{ site.oauth_redirect_uri }}
+        {{ site.data.oauth.oauth_client_id }}
+        {{ site.data.oauth.oauth_redirect_uri }}
         """.write(
             to: layoutDirectory.appendingPathComponent("default.html", isDirectory: false),
             atomically: true,

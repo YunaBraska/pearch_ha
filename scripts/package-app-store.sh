@@ -33,7 +33,7 @@ rsync -a \
   "${workspace_dir}/" "${build_dir}/"
 cd "${build_dir}"
 export PEARCHHA_APP_STORE=1
-sh scripts/write-oauth-environment.sh docs/Page/_config.yml "${oauth_environment}"
+sh scripts/write-oauth-environment.sh docs/Page/_data/oauth.yml "${oauth_environment}"
 
 swift build -c release --arch arm64 --product PearchHA --scratch-path .build-app-store-arm64
 swift build -c release --arch x86_64 --product PearchHA --scratch-path .build-app-store-x86_64

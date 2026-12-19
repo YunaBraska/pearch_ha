@@ -38,8 +38,8 @@ open PearchHA.xcodeproj
 ```
 
 For command-line builds, signing, and contributions, see [CONTRIBUTING.md](CONTRIBUTING.md).
-Run `sh scripts/check.sh` in CI or an isolated desktop session for full verification.
-It opens native windows. Use `swift build -Xswiftc -warnings-as-errors` for compilation only.
+On macOS, use `make build`, `make test`, `make run`, `make check` (full local checks) or `make package` (local package only).
+Run `make check` in an isolated desktop session because it opens native windows.
 
 ## Developer documentation
 
