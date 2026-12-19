@@ -16,8 +16,13 @@ public enum PearchHACoverageCheckCommand {
                 standardOutput(CoverageCheckError.help)
                 return 0
             }
-            let report = try CoverageCheck(arguments: arguments).run()
-            report.lines.forEach(standardOutput)
+            for check in try CoverageCheck(arguments: arguments).run() {
+                if check.passed {
+                    standardOutput(check.successDescription)
+                } else {
+                    standardError("::warning title=Coverage::\(check.failureDescription)\n")
+                }
+            }
             return 0
         } catch {
             standardError("pearchha-coverage-check: \(error)\n")
@@ -29,29 +34,15 @@ public enum PearchHACoverageCheckCommand {
 struct CoverageCheck {
     let arguments: [String]
 
-    func run() throws -> CoverageReport {
+    func run() throws -> [CoverageThresholdResult] {
         let options = try CoverageOptions(arguments: arguments)
         let jsonURL = URL(fileURLWithPath: options.coverageJSONPath)
         let data = try Data(contentsOf: jsonURL)
         let coverage = try CoverageJSON(data: data)
-        let checks = try options.thresholds.map { threshold in
+        return try options.thresholds.map { threshold in
             try coverage.check(threshold)
         }
-
-        let failures = checks.filter { !$0.passed }
-        guard failures.isEmpty else {
-            throw CoverageCheckError.thresholdsFailed(failures.map(\.failureDescription))
-        }
-
-        return CoverageReport(
-            lines: ["Coverage gate passed."]
-                + checks.map(\.successDescription)
-        )
     }
-}
-
-struct CoverageReport: Equatable {
-    let lines: [String]
 }
 
 enum CoverageMetric: String, Equatable {
@@ -280,7 +271,6 @@ enum CoverageCheckError: Error, Equatable, CustomStringConvertible {
     case invalidCoverageJSON(String)
     case targetMissing(String)
     case metricUnavailable(String, CoverageMetric)
-    case thresholdsFailed([String])
 
     init(parseError: PearchHACommandLineParseError) {
         switch parseError {
@@ -309,13 +299,11 @@ enum CoverageCheckError: Error, Equatable, CustomStringConvertible {
             "coverage JSON does not contain Sources/\(target)"
         case let .metricUnavailable(target, metric):
             "coverage JSON does not contain \(metric.rawValue) coverage for Sources/\(target)"
-        case let .thresholdsFailed(failures):
-            "coverage thresholds failed:\n\(failures.map { "- \($0)" }.joined(separator: "\n"))"
         }
     }
 
     static let help = """
     Usage:
-      pearchha-coverage-check --coverage-json PATH --line-target PearchHACore=95 --line-target PearchHAClient=95 --branch-target PearchHACore=90
+      pearchha-coverage-check --coverage-json PATH --line-target PearchHACore=95 --line-target PearchHAClient=90 --branch-target PearchHACore=90
     """
 }

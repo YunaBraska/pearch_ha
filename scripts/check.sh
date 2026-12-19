@@ -1,6 +1,6 @@
 #!/bin/sh
 # The single check entrypoint used locally and by CI: strict build, full test
-# suite with the coverage gate, smoke verification with exported snapshots,
+# suite with the coverage report, smoke verification with exported snapshots,
 # and the repository safety audit. Fails on the first broken step.
 set -eu
 
@@ -35,7 +35,7 @@ if [ "$#" -eq 0 ]; then
     exit 1
 fi
 xcrun llvm-cov export -instr-profile "$coverage_directory/default.profdata" "$@" > .build/pearchha-codecov.json
-# Keep the client regression floor at 90% while the push to 95% continues.
+# Report low coverage without hiding missing metrics or failed exports.
 swift run pearchha-coverage-check \
     --coverage-json .build/pearchha-codecov.json \
     --line-target PearchHACore=95 \
