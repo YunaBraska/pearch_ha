@@ -2,15 +2,6 @@ name: 🧪 CI · Native UI
 
 on:
   workflow_call:
-  push:
-    branches: [main]
-    paths:
-      - '**'
-      - '!README.md'
-      - '!docs/Page/**'
-      - '!docs/app-store/**'
-      - '!.github/workflows/product-pages.yml'
-      - docs/Page/_data/oauth.yml
   workflow_dispatch:
     inputs:
       release_tag:
@@ -23,7 +14,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: pearchha-ui-${{ github.event.pull_request.number || github.ref }}
+  group: pearchha-ui-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: true
 
 jobs:
@@ -70,7 +61,7 @@ jobs:
 
       - id: date
         if: matrix.os == 'macos-26' && inputs.release_tag == ''
-        uses: YunaBraska/YunaBraska/.github/actions/app-version@eb15ff5e81ce5a958687e52c0c53bba8d436f25b
+        uses: YunaBraska/YunaBraska/.github/actions/app-version@ecf1d8ef76ddc6986e3351327e1f543ac4f8cca2
 
       - name: Package the native SwiftPM app without release credentials
         if: matrix.os == 'macos-26' && inputs.release_tag == ''
