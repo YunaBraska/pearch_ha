@@ -8,10 +8,6 @@ identity=${MACOS_SIGNING_IDENTITY:--}
 notary_profile=${MACOS_NOTARY_PROFILE:-}
 update_private_key=${MACOS_UPDATE_PRIVATE_KEY:-}
 update_public_key=${MACOS_UPDATE_PUBLIC_KEY:-}
-update_feed=appcast.xml
-if [ -n "${MACOS_UPDATE_BRIDGE_SIGNER:-}" ]; then
-    update_feed=appcast-v2.xml
-fi
 oauth_environment=$(mktemp "${TMPDIR:-/tmp}/pearchha-oauth.XXXXXX")
 update_stage=''
 
@@ -65,7 +61,7 @@ set -- \
   --framework "${sparkle_framework}"
 if [ -n "${update_public_key}" ]; then
   set -- "$@" \
-    --update-feed-url "https://github.com/YunaBraska/pearch_ha/releases/latest/download/${update_feed}" \
+    --update-feed-url "https://github.com/YunaBraska/pearch_ha/releases/latest/download/appcast${MACOS_UPDATE_BRIDGE_SIGNER:+-v2}.xml" \
     --update-public-key "${update_public_key}"
 fi
 if [ "${identity}" = '-' ]; then
