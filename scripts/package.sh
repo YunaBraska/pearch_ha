@@ -61,7 +61,7 @@ set -- \
   --framework "${sparkle_framework}"
 if [ -n "${update_public_key}" ]; then
   set -- "$@" \
-    --update-feed-url 'https://github.com/YunaBraska/pearch_ha/releases/latest/download/appcast.xml' \
+    --update-feed-url "https://github.com/YunaBraska/pearch_ha/releases/latest/download/appcast${MACOS_UPDATE_BRIDGE_SIGNER:+-v2}.xml" \
     --update-public-key "${update_public_key}"
 fi
 if [ "${identity}" = '-' ]; then
@@ -87,4 +87,7 @@ if [ -n "${update_public_key}" ]; then
   "${generate_appcast}" --ed-key-file "${update_key}" --download-url-prefix "${MACOS_UPDATE_DOWNLOAD_URL_PREFIX:-https://github.com/YunaBraska/pearch_ha/releases/download/${version}/}" --maximum-versions 1 --disable-signing-warning -o dist/appcast.xml "${update_stage}"
   "${sign_update}" --ed-key-file "${update_key}" dist/appcast.xml --disable-signing-warning
   "${sign_update}" --ed-key-file "${update_key}" --verify dist/appcast.xml
+  if [ -n "${MACOS_UPDATE_BRIDGE_SIGNER:-}" ]; then
+    cp "$sign_update" "$MACOS_UPDATE_BRIDGE_SIGNER"
+  fi
 fi
