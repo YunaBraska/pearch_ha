@@ -61,7 +61,7 @@ jobs:
 
       - id: date
         if: matrix.os == 'macos-26' && inputs.release_tag == ''
-        uses: YunaBraska/YunaBraska/.github/actions/app-version@ecf1d8ef76ddc6986e3351327e1f543ac4f8cca2
+        uses: YunaBraska/YunaBraska/.github/actions/app-version@8b16fd5c026ad90c90c6a5c8ec26b937259c018a
 
       - name: Package the native SwiftPM app without release credentials
         if: matrix.os == 'macos-26' && inputs.release_tag == ''
