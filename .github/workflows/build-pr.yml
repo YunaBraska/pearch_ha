@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   scope:
-    uses: YunaBraska/YunaBraska/.github/workflows/wc_app_changes.yml@eb15ff5e81ce5a958687e52c0c53bba8d436f25b
+    uses: YunaBraska/YunaBraska/.github/workflows/wc_app_changes.yml@ecf1d8ef76ddc6986e3351327e1f543ac4f8cca2
     with:
       checks: |
         ui *
@@ -23,9 +23,7 @@ jobs:
   build:
     needs: scope
     if: contains(fromJSON(needs.scope.outputs.required || '[]'), 'build')
-    uses: YunaBraska/YunaBraska/.github/workflows/wc_swift_build_common.yml@eb15ff5e81ce5a958687e52c0c53bba8d436f25b
-    with:
-      ref: ${{ github.event.pull_request.head.sha || github.sha }}
+    uses: YunaBraska/YunaBraska/.github/workflows/wc_swift_build_common.yml@ecf1d8ef76ddc6986e3351327e1f543ac4f8cca2
 
   ui:
     needs: scope
@@ -39,6 +37,6 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     steps:
-      - uses: YunaBraska/YunaBraska/.github/actions/app-check@eb15ff5e81ce5a958687e52c0c53bba8d436f25b
+      - uses: YunaBraska/YunaBraska/.github/actions/app-check@ecf1d8ef76ddc6986e3351327e1f543ac4f8cca2
         with:
           results: ${{ toJSON(needs) }}
