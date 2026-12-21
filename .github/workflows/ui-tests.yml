@@ -1,4 +1,4 @@
-name: Store reviewer login probe
+name: Store package launch diagnostic
 
 on:
   workflow_dispatch:
@@ -8,11 +8,10 @@ permissions:
   contents: read
 
 jobs:
-  reviewer-login:
+  signed-launch:
     if: github.ref == 'refs/heads/codex/store-reviewer-login'
-    environment: store-reviewer-login-once
     runs-on: macos-26
-    timeout-minutes: 18
+    timeout-minutes: 7
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -39,44 +38,35 @@ jobs:
           codesign -d --entitlements :- "$app" > "$RUNNER_TEMP/entitlements.plist"
           test "$(plutil -extract com\\.apple\\.security\\.app-sandbox raw "$RUNNER_TEMP/entitlements.plist")" = true
           printf '%s\n' 'Original signed Store build 2026.12.21 (50765357543) installed.'
-      - name: Build the UI driver without credentials
-        run: |
-          PEARCHHA_APP_STORE=1 xcodebuild build-for-testing \
-            -project PearchHA.xcodeproj -scheme PearchHAE2E -configuration Debug \
-            -destination 'platform=macOS' -derivedDataPath "$RUNNER_TEMP/driver" \
-            CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= > "$RUNNER_TEMP/build.log" 2>&1 || {
-              tail -80 "$RUNNER_TEMP/build.log"
-              exit 1
-            }
-      - name: Sign in and verify the installed app can discover entities
-        env:
-          TEST_RUNNER_PEARCHHA_REVIEW_USER: ${{ secrets.REVIEW_USER }}
-          TEST_RUNNER_PEARCHHA_REVIEW_PASSWORD: ${{ secrets.REVIEW_PASSWORD }}
-          TEST_RUNNER_RUNNER_ENVIRONMENT: ${{ runner.environment }}
+      - name: Verify cold launch before entering any credentials
         run: |
           set -eu
-          test -n "$TEST_RUNNER_PEARCHHA_REVIEW_USER"
-          test -n "$TEST_RUNNER_PEARCHHA_REVIEW_PASSWORD"
-          log="$RUNNER_TEMP/reviewer-test.log"
-          result="$RUNNER_TEMP/reviewer-test.xcresult"
-          status=0
-          xcodebuild test-without-building \
-            -project PearchHA.xcodeproj -scheme PearchHAE2E -configuration Debug \
-            -destination 'platform=macOS' -derivedDataPath "$RUNNER_TEMP/driver" \
-            -only-testing:PearchHAE2ETests/PearchHAColdLaunchTests/testSignedStoreReviewerLogin \
-            -resultBundlePath "$result" -parallel-testing-enabled NO \
-            -test-timeouts-enabled YES -maximum-test-execution-time-allowance 180 \
-            CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= > "$log" 2>&1 || status=$?
-          # Publish only fixed milestones and a crash count. XCTest records the browser UI.
-          sed -n -E '/^Reviewer probe: (launched|settings|submitted|browser ready|credentials entered|connected|entities visible|signed out|failed [a-z -]+)$/p' "$log"
-          printf 'App crash reports: %s\n' "$(find "$HOME/Library/Logs/DiagnosticReports" -maxdepth 1 -name 'PearchHA*.ips' 2>/dev/null | wc -l | tr -d ' ')"
-          if [ "$status" -ne 0 ]; then
-            if [ -d "$result" ]; then
-              xcrun xcresulttool get test-results summary --path "$result" |
-                jq '{totalTestCount, passedTests, failedTests, result}'
-            fi
-            exit "$status"
+          sw_vers
+          if pgrep -x PearchHA >/dev/null; then
+            printf '%s\n' 'Unexpected pre-existing process'
+            exit 1
           fi
-          grep -Fxq 'Reviewer probe: entities visible' "$log"
-          grep -Fxq 'Reviewer probe: signed out' "$log"
-          printf '%s\n' 'Store reviewer login succeeded. Discovery and local sign-out verified.'
+          launch_status=0
+          open -gj /Applications/PearchHA.app || launch_status=$?
+          for _ in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do
+            if ls "$HOME"/Library/Logs/DiagnosticReports/PearchHA*.ips >/dev/null 2>&1; then
+              break
+            fi
+            sleep 1
+          done
+          for report in "$HOME"/Library/Logs/DiagnosticReports/PearchHA*.ips; do
+            [ -f "$report" ] || continue
+            jq -s '.[-1] | {
+              exception: (.exception | {type, signal, subtype}),
+              termination: (.termination | {namespace, code, indicator}),
+              launchFrames: [.threads[.faultingThread].frames[:16][]? | {symbol, imageIndex, imageOffset}],
+              exceptionFrames: [.lastExceptionBacktrace[:16][]? | {symbol, imageIndex, imageOffset}],
+              images: [.usedImages[].name],
+              dispatchDiagnostics: (.asi.libdispatch // [])
+            }' "$report"
+            exit 1
+          done
+          test "$launch_status" -eq 0
+          pid=$(pgrep -x PearchHA)
+          printf '%s\n' 'The signed app is still running after cold launch.'
+          kill -TERM "$pid"
