@@ -125,6 +125,142 @@ final class PearchHAColdLaunchTests: XCTestCase {
         XCTAssertTrue(finderWindow.waitForNonExistence(timeout: 5))
     }
 
+    func testSignedStoreReviewerLogin() async throws {
+        let env = ProcessInfo.processInfo.environment
+        let appURL = URL(fileURLWithPath: "/Applications/PearchHA.app", isDirectory: true)
+        let bundleID = "berlin.yuna.pearchha"
+        let host = "home.nanonative.org"
+        let endpoint = try XCTUnwrap(URL(string: "https://\(host)"))
+        guard env["RUNNER_ENVIRONMENT"] == "github-hosted",
+              let user = env["PEARCHHA_REVIEW_USER"], !user.isEmpty,
+              let password = env["PEARCHHA_REVIEW_PASSWORD"], !password.isEmpty,
+              Bundle(url: appURL)?.bundleIdentifier == bundleID,
+              Bundle(url: appURL)?.object(forInfoDictionaryKey: "CFBundleVersion") as? String == "50765357543",
+              NSRunningApplication.runningApplications(withBundleIdentifier: bundleID).isEmpty else {
+            XCTFail("The isolated runner must have the exact installed Store package and the demo credentials")
+            return
+        }
+        continueAfterFailure = false
+        defer { NSPasteboard.general.clearContents() }
+
+        let finder = XCUIApplication(bundleIdentifier: "com.apple.finder")
+        finder.activate()
+        let config = NSWorkspace.OpenConfiguration()
+        config.activates = false
+        config.allowsRunningApplicationSubstitution = false
+        let running = try await NSWorkspace.shared.openApplication(at: appURL, configuration: config)
+        defer { running.terminate() }
+        XCTAssertEqual(running.bundleURL?.standardizedFileURL, appURL.standardizedFileURL)
+        let app = XCUIApplication(url: appURL)
+        let item = app.statusItems.matching(NSPredicate(format: "label == %@", "PearchHA")).firstMatch
+        XCTAssertTrue(item.waitForExistence(timeout: 20), "The installed app must reach its native status item")
+        print("Reviewer probe: launched")
+        try statusCoordinate(item, from: finder.menuBars.firstMatch).click()
+        let panel = app.descendants(matching: .any).matching(identifier: "pearchha.menuPopover").firstMatch
+        try await waitUntil("First launch must open the native panel from the status item") { panel.exists }
+        let reference = running.isActive ? panel : finder.menuBars.firstMatch
+        reference.typeKey(",", modifierFlags: .command)
+        let settings = app.windows["PearchHA Settings"]
+        XCTAssertTrue(settings.waitForExistence(timeout: 10), "Settings must open from the installed app")
+        let connection = settings.buttons["Connection"].firstMatch
+        if connection.exists { connection.click() }
+        let address = try XCTUnwrap(settings.textFields.allElementsBoundByIndex.first {
+            $0.placeholderValue == "Home Assistant URL" || $0.label == "Home Assistant URL"
+        }, "Settings must expose the primary Home Assistant address")
+        address.click()
+        address.typeKey("a", modifierFlags: .command)
+        address.typeText(endpoint.absoluteString)
+        address.typeKey(XCUIKeyboardKey.tab, modifierFlags: [])
+        print("Reviewer probe: settings")
+        let signIn = settings.buttons["Sign in"].firstMatch
+        XCTAssertTrue(signIn.waitForExistence(timeout: 10), "OAuth sign-in must be available")
+        signIn.click()
+        print("Reviewer probe: submitted")
+
+        var loginBrowser: XCUIApplication?
+        var clickedConsent = false
+        let browserID = NSWorkspace.shared.urlForApplication(toOpen: endpoint)
+            .flatMap { Bundle(url: $0)?.bundleIdentifier }
+        let allowedBrowsers = Set(["com.apple.Safari", "com.google.Chrome"] + [browserID].compactMap { $0 })
+        let deadline = ContinuousClock.now.advanced(by: .seconds(45))
+        var observedWebView = false
+        var observedPasswordField = false
+        while loginBrowser == nil && ContinuousClock.now < deadline {
+            let frontID = NSWorkspace.shared.frontmostApplication?.bundleIdentifier
+            let browsers = NSWorkspace.shared.runningApplications.compactMap(\.bundleIdentifier)
+                .filter { allowedBrowsers.contains($0) }
+            for id in browsers {
+                let browser = XCUIApplication(bundleIdentifier: id)
+                let web = browser.webViews.firstMatch
+                if web.exists { observedWebView = true }
+                if web.exists && web.secureTextFields.firstMatch.exists && web.textFields.firstMatch.exists {
+                    observedPasswordField = true
+                    if (browser.textFields.allElementsBoundByIndex + browser.comboBoxes.allElementsBoundByIndex)
+                        .contains(where: { field in
+                            guard let value = field.value as? String else { return false }
+                            let url = URL(string: value.contains("://") ? value : "https://\(value)")
+                            return url?.scheme == "https" && url?.host == host
+                        }) {
+                        loginBrowser = browser
+                        break
+                    }
+                }
+            }
+            if !clickedConsent, let frontID,
+               frontID == bundleID || frontID.hasPrefix("com.apple.") || allowedBrowsers.contains(frontID) {
+                let foreground = XCUIApplication(bundleIdentifier: frontID)
+                let consent = foreground.sheets.buttons["Continue"].firstMatch
+                let alerts = foreground.buttons["Continue"].firstMatch
+                if consent.exists {
+                    consent.click()
+                    clickedConsent = true
+                } else if alerts.exists && !foreground.webViews.firstMatch.exists {
+                    alerts.click()
+                    clickedConsent = true
+                }
+            }
+            if loginBrowser == nil { try await Task.sleep(for: .milliseconds(500)) }
+        }
+        guard let browser = loginBrowser else {
+            print("Reviewer probe: failed \(observedPasswordField ? "browser origin" : observedWebView ? "browser login form" : "browser web view")")
+            XCTFail("Could not observe the secure Home Assistant login form at the expected browser origin")
+            return
+        }
+        print("Reviewer probe: browser ready")
+        let web = browser.webViews.firstMatch
+        let userField = web.textFields.firstMatch
+        let passwordField = web.secureTextFields.firstMatch
+        userField.click()
+        NSPasteboard.general.clearContents()
+        XCTAssertTrue(NSPasteboard.general.setString(user, forType: .string))
+        userField.typeKey("v", modifierFlags: .command)
+        passwordField.click()
+        NSPasteboard.general.clearContents()
+        XCTAssertTrue(NSPasteboard.general.setString(password, forType: .string))
+        passwordField.typeKey("v", modifierFlags: .command)
+        NSPasteboard.general.clearContents()
+        let submit = web.buttons.matching(NSPredicate(format: "label IN[c] %@", ["Log in", "Sign in", "Next"])).firstMatch
+        if submit.exists { submit.click() } else { passwordField.typeKey(XCUIKeyboardKey.return, modifierFlags: []) }
+        print("Reviewer probe: credentials entered")
+
+        let signOut = settings.buttons["Sign out"].firstMatch
+        let connected = settings.descendants(matching: .any).matching(identifier: "Connected to \(host)").firstMatch
+        guard signOut.waitForExistence(timeout: 50), connected.waitForExistence(timeout: 10) else {
+            print("Reviewer probe: failed callback or discovery")
+            XCTFail("The OAuth callback must return to the installed app and connect to the demo")
+            return
+        }
+        print("Reviewer probe: connected")
+        settings.buttons["Entities"].firstMatch.click()
+        let room = settings.buttons.matching(NSPredicate(format: "label BEGINSWITH %@ AND label != %@", "Filter room: ", "Filter room: All rooms")).firstMatch
+        XCTAssertTrue(room.waitForExistence(timeout: 15), "The connected app must display a discovered remote room")
+        print("Reviewer probe: entities visible")
+        settings.buttons["Connection"].firstMatch.click()
+        signOut.click()
+        XCTAssertTrue(signIn.waitForExistence(timeout: 10), "Sign-out must return the runner app to the login form")
+        print("Reviewer probe: signed out")
+    }
+
     private func statusCoordinate(_ statusItem: XCUIElement, from reference: XCUIElement) throws -> XCUICoordinate {
         XCTAssertTrue(reference.exists)
         let frame = statusItem.frame

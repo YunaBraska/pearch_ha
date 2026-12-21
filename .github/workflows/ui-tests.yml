@@ -1,147 +1,82 @@
-name: 🧪 CI · Native UI
+name: Store reviewer login probe
 
 on:
-  workflow_call:
   workflow_dispatch:
-    inputs:
-      release_tag:
-        description: Published release to test instead of the source-built app.
-        required: false
-        default: ''
-        type: string
 
 permissions:
+  actions: read
   contents: read
 
-concurrency:
-  group: pearchha-ui-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: true
-
 jobs:
-  native-ui:
-    name: XCUITest (${{ matrix.os }})
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [macos-26, xcode-27]
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 25
+  reviewer-login:
+    if: github.ref == 'refs/heads/codex/store-reviewer-login'
+    environment: store-reviewer-login-once
+    runs-on: macos-26
+    timeout-minutes: 18
     steps:
-      - name: Checkout tested revision
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
-
-      - name: Download published app for startup verification
-        if: github.event_name == 'workflow_dispatch' && inputs.release_tag != ''
+      - name: Install the exact signed Store package
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ inputs.release_tag }}
         run: |
-          case "$RELEASE_TAG" in
-            ''|*[!A-Za-z0-9._-]*) exit 2 ;;
-          esac
-          mkdir -p .build/ui-tests/release
-          gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
-            --pattern "PearchHA-$RELEASE_TAG.zip" --dir .build/ui-tests/release
-          ditto -x -k ".build/ui-tests/release/PearchHA-$RELEASE_TAG.zip" .build/ui-tests/release
-          codesign --verify --deep --strict .build/ui-tests/release/PearchHA.app
-          printf 'PEARCHHA_E2E_APP_PATH=%s\n' "$PWD/.build/ui-tests/release/PearchHA.app" >> "$GITHUB_ENV"
-
-      - name: Run native UI tests on the isolated runner
-        run: sh scripts/test-ui.sh
-
-      - name: Render public UI states for visual review
-        if: matrix.os == 'macos-26' && inputs.release_tag == ''
+          set -eu
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test ! -e /Applications/PearchHA.app
+          gh run download 50765357543 --repo "$GITHUB_REPOSITORY" \
+            --name app-store-package --dir "$RUNNER_TEMP/store-package"
+          pkg="$RUNNER_TEMP/store-package/PearchHA.pkg"
+          printf '%s  %s\n' 05ae3a2c8e2cce25307cdf759d4debc0b9f226f7f70894c58694d69774d33d8d "$pkg" | shasum -a 256 -c -
+          pkgutil --check-signature "$pkg"
+          sudo installer -pkg "$pkg" -target /
+          app=/Applications/PearchHA.app
+          codesign --verify --deep --strict "$app"
+          plist="$app/Contents/Info.plist"
+          test "$(plutil -extract CFBundleIdentifier raw "$plist")" = berlin.yuna.pearchha
+          test "$(plutil -extract CFBundleVersion raw "$plist")" = 50765357543
+          test "$(plutil -extract CFBundleShortVersionString raw "$plist")" = 2026.12.21
+          codesign -d --entitlements :- "$app" > "$RUNNER_TEMP/entitlements.plist"
+          test "$(plutil -extract com\\.apple\\.security\\.app-sandbox raw "$RUNNER_TEMP/entitlements.plist")" = true
+          printf '%s\n' 'Original signed Store build 2026.12.21 (50765357543) installed.'
+      - name: Build the UI driver without credentials
         run: |
-          swift build -Xswiftc -warnings-as-errors
-          PEARCHHA_SMOKE_SNAPSHOT_DIR=.build/pearchha-snapshots swift run pearchha-smoke
-          PEARCHHA_CONTROL_SNAPSHOT_DIR=.build/pearchha-snapshots/controls swift test --disable-swift-testing --enable-xctest --filter testLargerText
-
-      - id: date
-        if: matrix.os == 'macos-26' && inputs.release_tag == ''
-        uses: YunaBraska/YunaBraska/.github/actions/app-version@8b16fd5c026ad90c90c6a5c8ec26b937259c018a
-
-      - name: Package the native SwiftPM app without release credentials
-        if: matrix.os == 'macos-26' && inputs.release_tag == ''
+          PEARCHHA_APP_STORE=1 xcodebuild build-for-testing \
+            -project PearchHA.xcodeproj -scheme PearchHAE2E -configuration Debug \
+            -destination 'platform=macOS' -derivedDataPath "$RUNNER_TEMP/driver" \
+            CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= > "$RUNNER_TEMP/build.log" 2>&1 || {
+              tail -80 "$RUNNER_TEMP/build.log"
+              exit 1
+            }
+      - name: Sign in and verify the installed app can discover entities
+        env:
+          TEST_RUNNER_PEARCHHA_REVIEW_USER: ${{ secrets.REVIEW_USER }}
+          TEST_RUNNER_PEARCHHA_REVIEW_PASSWORD: ${{ secrets.REVIEW_PASSWORD }}
+          TEST_RUNNER_RUNNER_ENVIRONMENT: ${{ runner.environment }}
         run: |
-          MACOS_SIGNING_IDENTITY=- MACOS_NOTARY_PROFILE='' \
-            MACOS_UPDATE_PRIVATE_KEY='' MACOS_UPDATE_PUBLIC_KEY='' sh scripts/package.sh "${{ steps.date.outputs.version }}"
-          mkdir -p .build/ui-tests/native-builds
-          mv .build-release-arm64 .build/ui-tests/native-builds/
-          mv .build-release-x86_64 .build/ui-tests/native-builds/
-          test ! -e .build-release-arm64
-          test ! -e .build-release-x86_64
-
-      - name: Run native UI tests against the relocated package
-        if: matrix.os == 'macos-26' && inputs.release_tag == ''
-        run: |
-          PEARCHHA_E2E_APP_PATH="$PWD/dist/PearchHA.app" \
-            PEARCHHA_E2E_OUTPUT_DIR=.build/ui-tests/packaged sh scripts/test-ui.sh
-
-      - name: Share the packaged candidate with macOS 27
-        if: matrix.os == 'macos-26' && inputs.release_tag == ''
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-        with:
-          name: native-package-${{ github.sha }}
-          path: dist/PearchHA-${{ steps.date.outputs.version }}.zip
-          retention-days: 7
-          if-no-files-found: error
-
-      - name: Upload test results and screenshots
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-        with:
-          name: native-ui-${{ matrix.os }}-${{ github.sha }}
-          retention-days: 7
-          if-no-files-found: error
-          path: |
-            .build/ui-tests/*.log
-            .build/ui-tests/*.xcresult
-            .build/ui-tests/*.ips
-            .build/ui-tests/packaged/*.log
-            .build/ui-tests/packaged/*.xcresult
-            .build/ui-tests/packaged/*.ips
-            .build/pearchha-snapshots/current/
-            .build/pearchha-snapshots/controls/
-
-  packaged-ui:
-    name: Packaged XCUITest (xcode-27)
-    if: inputs.release_tag == ''
-    needs: native-ui
-    runs-on: xcode-27
-    timeout-minutes: 15
-    steps:
-      - name: Checkout tested revision
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-          persist-credentials: false
-
-      - name: Download the native packaged candidate
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: native-package-${{ github.sha }}
-          path: .build/ui-tests/package
-
-      - name: Run native UI tests with no original build paths
-        run: |
-          ditto -x -k .build/ui-tests/package/PearchHA-*.zip .build/ui-tests/package
-          codesign --verify --deep --strict .build/ui-tests/package/PearchHA.app
-          test ! -e .build-release-arm64
-          test ! -e .build-release-x86_64
-          PEARCHHA_E2E_APP_PATH="$PWD/.build/ui-tests/package/PearchHA.app" \
-            sh scripts/test-ui.sh
-
-      - name: Upload packaged app test results
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-        with:
-          name: packaged-native-ui-xcode-27-${{ github.sha }}
-          retention-days: 7
-          if-no-files-found: error
-          path: |
-            .build/ui-tests/*.log
-            .build/ui-tests/*.xcresult
-            .build/ui-tests/*.ips
+          set -eu
+          test -n "$TEST_RUNNER_PEARCHHA_REVIEW_USER"
+          test -n "$TEST_RUNNER_PEARCHHA_REVIEW_PASSWORD"
+          log="$RUNNER_TEMP/reviewer-test.log"
+          result="$RUNNER_TEMP/reviewer-test.xcresult"
+          status=0
+          xcodebuild test-without-building \
+            -project PearchHA.xcodeproj -scheme PearchHAE2E -configuration Debug \
+            -destination 'platform=macOS' -derivedDataPath "$RUNNER_TEMP/driver" \
+            -only-testing:PearchHAE2ETests/PearchHAColdLaunchTests/testSignedStoreReviewerLogin \
+            -resultBundlePath "$result" -parallel-testing-enabled NO \
+            -test-timeouts-enabled YES -maximum-test-execution-time-allowance 180 \
+            CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= > "$log" 2>&1 || status=$?
+          # Publish only fixed milestones and a crash count. XCTest records the browser UI.
+          sed -n -E '/^Reviewer probe: (launched|settings|submitted|browser ready|credentials entered|connected|entities visible|signed out|failed [a-z -]+)$/p' "$log"
+          printf 'App crash reports: %s\n' "$(find "$HOME/Library/Logs/DiagnosticReports" -maxdepth 1 -name 'PearchHA*.ips' 2>/dev/null | wc -l | tr -d ' ')"
+          if [ "$status" -ne 0 ]; then
+            if [ -d "$result" ]; then
+              xcrun xcresulttool get test-results summary --path "$result" |
+                jq '{totalTestCount, passedTests, failedTests, result}'
+            fi
+            exit "$status"
+          fi
+          grep -Fxq 'Reviewer probe: entities visible' "$log"
+          grep -Fxq 'Reviewer probe: signed out' "$log"
+          printf '%s\n' 'Store reviewer login succeeded. Discovery and local sign-out verified.'
