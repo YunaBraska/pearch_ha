@@ -1,4 +1,5 @@
 name: 🧪 CI · Native UI
+run-name: 🧪 UI tests · ${{ inputs.release_tag || github.ref_name }}
 
 on:
   workflow_call:
@@ -19,7 +20,7 @@ concurrency:
 
 jobs:
   native-ui:
-    name: XCUITest (${{ matrix.os }})
+    name: 🧪 XCUITest (${{ matrix.os }})
     strategy:
       fail-fast: false
       matrix:
@@ -27,13 +28,13 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
     steps:
-      - name: Checkout tested revision
+      - name: 🔍 Checkout tested revision
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
 
-      - name: Download published app for startup verification
+      - name: 📥 Download published app for startup verification
         if: github.event_name == 'workflow_dispatch' && inputs.release_tag != ''
         env:
           GH_TOKEN: ${{ github.token }}
@@ -49,21 +50,22 @@ jobs:
           codesign --verify --deep --strict .build/ui-tests/release/PearchHA.app
           printf 'PEARCHHA_E2E_APP_PATH=%s\n' "$PWD/.build/ui-tests/release/PearchHA.app" >> "$GITHUB_ENV"
 
-      - name: Run native UI tests on the isolated runner
+      - name: 🧪 Run native UI tests on the isolated runner
         run: sh scripts/test-ui.sh
 
-      - name: Render public UI states for visual review
+      - name: 📋 Render public UI states for visual review
         if: matrix.os == 'macos-26' && inputs.release_tag == ''
         run: |
           swift build -Xswiftc -warnings-as-errors
           PEARCHHA_SMOKE_SNAPSHOT_DIR=.build/pearchha-snapshots swift run pearchha-smoke
           PEARCHHA_CONTROL_SNAPSHOT_DIR=.build/pearchha-snapshots/controls swift test --disable-swift-testing --enable-xctest --filter testLargerText
 
-      - id: date
+      - name: 📅 Check version
+        id: date
         if: matrix.os == 'macos-26' && inputs.release_tag == ''
         uses: YunaBraska/YunaBraska/.github/actions/app-version@8b16fd5c026ad90c90c6a5c8ec26b937259c018a
 
-      - name: Package the native SwiftPM app without release credentials
+      - name: 📦 Package the native SwiftPM app without release credentials
         if: matrix.os == 'macos-26' && inputs.release_tag == ''
         run: |
           MACOS_SIGNING_IDENTITY=- MACOS_NOTARY_PROFILE='' \
@@ -74,13 +76,13 @@ jobs:
           test ! -e .build-release-arm64
           test ! -e .build-release-x86_64
 
-      - name: Run native UI tests against the relocated package
+      - name: 🧪 Run native UI tests against the relocated package
         if: matrix.os == 'macos-26' && inputs.release_tag == ''
         run: |
           PEARCHHA_E2E_APP_PATH="$PWD/dist/PearchHA.app" \
             PEARCHHA_E2E_OUTPUT_DIR=.build/ui-tests/packaged sh scripts/test-ui.sh
 
-      - name: Share the packaged candidate with macOS 27
+      - name: 📤 Share the packaged candidate with macOS 27
         if: matrix.os == 'macos-26' && inputs.release_tag == ''
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
@@ -89,7 +91,7 @@ jobs:
           retention-days: 7
           if-no-files-found: error
 
-      - name: Upload test results and screenshots
+      - name: 📤 Upload test results and screenshots
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
@@ -107,25 +109,25 @@ jobs:
             .build/pearchha-snapshots/controls/
 
   packaged-ui:
-    name: Packaged XCUITest (xcode-27)
+    name: 📦 Packaged XCUITest (xcode-27)
     if: inputs.release_tag == ''
     needs: native-ui
     runs-on: xcode-27
     timeout-minutes: 15
     steps:
-      - name: Checkout tested revision
+      - name: 🔍 Checkout tested revision
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
 
-      - name: Download the native packaged candidate
+      - name: 📥 Download the native packaged candidate
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: native-package-${{ github.sha }}
           path: .build/ui-tests/package
 
-      - name: Run native UI tests with no original build paths
+      - name: 🧪 Run native UI tests with no original build paths
         run: |
           ditto -x -k .build/ui-tests/package/PearchHA-*.zip .build/ui-tests/package
           codesign --verify --deep --strict .build/ui-tests/package/PearchHA.app
@@ -134,7 +136,7 @@ jobs:
           PEARCHHA_E2E_APP_PATH="$PWD/.build/ui-tests/package/PearchHA.app" \
             sh scripts/test-ui.sh
 
-      - name: Upload packaged app test results
+      - name: 📤 Upload packaged app test results
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
