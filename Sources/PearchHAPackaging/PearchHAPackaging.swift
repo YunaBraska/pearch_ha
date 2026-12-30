@@ -3013,7 +3013,6 @@ public struct PearchHADMGVerificationResult: Equatable, Sendable {
 
 public struct PearchHADMGVerifier {
     private static let transientFailure = "Resource temporarily unavailable"
-    private static let transientRetryDelay: TimeInterval = 5
 
     private let fileManager: FileManager
     private let hdiutilURL: URL
@@ -3038,12 +3037,11 @@ public struct PearchHADMGVerifier {
             throw PearchHADMGBuildError.hdiutilMissing(hdiutilURL.path)
         }
         let arguments = ["verify", dmgURL.path]
-        var result = try commandRunner.run(
-            executableURL: hdiutilURL,
-            arguments: arguments
-        )
-        if result.status != 0, result.output.contains(Self.transientFailure) {
-            Thread.sleep(forTimeInterval: Self.transientRetryDelay)
+        var result = try commandRunner.run(executableURL: hdiutilURL, arguments: arguments)
+        // A newly created image can remain busy beyond the first verification attempt.
+        for delay in [2.0, 8.0] {
+            guard result.status != 0, result.output.contains(Self.transientFailure) else { break }
+            Thread.sleep(forTimeInterval: delay)
             result = try commandRunner.run(executableURL: hdiutilURL, arguments: arguments)
         }
         guard result.status == 0 else {

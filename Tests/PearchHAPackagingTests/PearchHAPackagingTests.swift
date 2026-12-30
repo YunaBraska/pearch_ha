@@ -1353,9 +1353,10 @@ final class PearchHAPackagingTests: XCTestCase {
                 .hdiutilFailed(operation: "verify", status: 1, output: "bad image")
             )
         }
+        XCTAssertEqual(failingRunner.invocations.count, 1)
     }
 
-    func testDMGVerifierRetriesTemporaryResourceFailure() throws {
+    func testDMGVerifierRecoversWhenImageIsStillBusyAfterFirstRetry() throws {
         let directory = temporaryDirectory()
         defer {
             try? FileManager.default.removeItem(at: directory)
@@ -1369,8 +1370,8 @@ final class PearchHAPackagingTests: XCTestCase {
             XCTAssertEqual(arguments, ["verify", dmgURL.path])
             let attempt = attempts.get() + 1
             attempts.set(attempt)
-            return attempt == 1
-                ? PearchHACommandResult(status: 1, output: "Resource temporarily unavailable")
+            return attempt <= 2
+                ? PearchHACommandResult(status: 1, output: "hdiutil: verify failed - Resource temporarily unavailable")
                 : PearchHACommandResult(status: 0, output: "verified")
         }
 
@@ -1379,7 +1380,7 @@ final class PearchHAPackagingTests: XCTestCase {
         )
 
         XCTAssertEqual(result.dmgURL.path, dmgURL.path)
-        XCTAssertEqual(runner.invocations.count, 2)
+        XCTAssertEqual(runner.invocations.count, 3)
     }
 
     func testDMGContentVerifierMountsImageChecksAppShortcutAndDetaches() throws {
